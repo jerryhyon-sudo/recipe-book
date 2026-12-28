@@ -100,6 +100,8 @@ h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 .stat b{display:block;font-size:19px;font-weight:600}.stat strong{display:block;font-size:34px;font-weight:800;line-height:1.1}.stat p{font-size:14px;line-height:1.35}
 .stat svg{position:absolute;right:-8px;bottom:-10px;width:104px;height:104px;filter:drop-shadow(0 8px 10px #0004)}.stat svg+svg{right:auto;left:14px;bottom:10px;width:54px;height:54px}
 .s0{background:linear-gradient(150deg,#5b83f7,#2c55d8)}.s1{background:linear-gradient(150deg,#e8702c,#c4480c)}.s2{background:linear-gradient(150deg,#8c6cf0,#5f3fd0)}.s3{background:linear-gradient(150deg,#1f9d8a,#0d6e60)}
+/* 방송 영상 */
+.tv{margin-top:14px;max-width:720px}.tv iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:18px;background:#141b34;box-shadow:var(--sh)}.tv p{margin-top:6px;font-size:13px;color:var(--sub)}
 /* 안내 */
 .box{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:18px;margin-top:16px}
 .setup ol{counter-reset:n;margin-top:8px}.setup li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:12px;padding:7px 0;font-size:17px}
@@ -198,7 +200,7 @@ h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 <div><h2>어남선생 레시피의 근거</h2><ul><li>공식 레시피: KBS가 영상 설명란에 올린 재료와 순서</li><li>공식 재료에 순서를 보완: 순서 뒷부분은 영상 요약이나 재현 글</li><li>재현 레시피: 시청자가 만든 글이라 방송 분량과 조금 다를 수 있음</li><li>영상 요약 레시피: 조리 영상의 자동 요약</li></ul></div>
 <div><h2>이연복 레시피의 근거</h2><ul><li>공식 레시피: 유튜브 이연복의 복주머니와 알토란이 영상 설명란에 올린 재료와 순서</li><li>방송 레시피 정리 글: 현지에서 먹힐까 중국편 메뉴를 정리한 글</li><li>재현 레시피: 냉장고를 부탁해, 오늘 뭐 먹지 등을 보고 시청자가 만든 글이라 방송 분량과 다를 수 있음</li><li>영상 설명의 끝부분을 읽지 못한 메뉴가 있음. 담기 같은 짧은 마무리는 앞 내용에 맞춰 적었고, 중요한 순서나 분량이 빠지면 일부 미확인으로 표시</li></ul></div>
 <div><h2>차승원 레시피의 근거</h2><p>방송 화면이 아니라 방송을 정리한 기사입니다. 분량이 비어 있으면 기사에 수치가 없는 경우입니다.</p></div>
-<div><h2>김수미 레시피의 근거</h2><ul><li>방송 정리 기사: 수미네 반찬 방송 내용을 정리한 기사. 기사에 수치가 없으면 분량을 비워 두었음</li><li>공식 레시피: 익스큐수미 프로그램 계정이 만개의레시피에 올린 글</li><li>재현 레시피: 시청자가 만든 글이라 방송 분량과 다를 수 있음</li><li>수미네 반찬에서 다른 셰프나 출연자가 만든 메뉴는 뺐음</li></ul></div>
+<div><h2>김수미 레시피의 근거</h2><ul><li>방송 정리 기사: 수미네 반찬 방송 내용을 정리한 기사. 기사에 수치가 없으면 분량을 비워 두었음</li><li>공식 레시피: 수미네 반찬과 익스큐수미 프로그램 계정이 만개의레시피에 올린 글</li><li>재현 레시피: 시청자가 만든 글이라 방송 분량과 다를 수 있음</li><li>수미네 반찬에서 다른 셰프나 출연자가 만든 메뉴는 뺐음</li><li>방송 영상: tvN 계열 공식 유튜브 채널의 영상이며, 저장하거나 캡처하지 않고 유튜브에서 바로 재생함</li></ul></div>
 <div><h2>출처</h2><p><a href="https://www.youtube.com/playlist?list=PLg2BLEVqgZxV3fGRjFyLxN87pv8Kku9nl">KBS 어남선생 재생목록</a>, <a href="https://www.youtube.com/channel/UCaAka9CN4naD3FzHX6AvpqA">이연복의 복주머니</a>, <a href="https://m.10000recipe.com">만개의레시피</a>, <a href="https://www.chefclip.kr">셰프클립</a>, 메뉴별 기사. 영상을 모두 조회하지는 못해 빠진 메뉴가 더 있을 수 있습니다.</p></div>
 </div></section>
 </main>
@@ -217,6 +219,9 @@ const url=u=>/^https:\/\//.test(u)?E(u):'#';
 const CATS=['고기','닭','국과 찌개','해산물','반찬과 전','분식','면','밥과 죽','간식과 빵','소스와 양념'];
 const CHEFS=['어남선생','이연복','차승원','김수미'];
 const NOTE={'어남선생':'류수영의 집밥','이연복':'중식과 집밥','차승원':'편스토랑 연말특집','김수미':'수미네 반찬과 집밥'};
+/* 유튜브 공식 플레이어: 외부 프레임을 막는 곳에서는 링크만 보인다 */
+const LIVE=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
+const tv=v=>v&&LIVE&&navigator.onLine&&/^[\w-]{11}$/.test(v.id)?`<div class="tv"><iframe src="https://www.youtube.com/embed/${v.id}?rel=0&playsinline=1${v.t?'&start='+(v.t|0):''}" title="방송 영상" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>방송 영상. 유튜브 ${E(v.ch)} 채널 제공</p></div>`:'';
 const SEASON=/^(소금|굵은소금|맛소금|꽃소금|천일염|설탕|간장|진간장|양조간장|국간장|맛간장|식초|참기름|들기름|식용유|물|찬물|통깨|깨|깨소금|후추|통후추|후춧가루|올리고당|치킨스톡|다진 마늘|다진 생강|생강|마늘|통마늘|고춧가루|고추장|된장|쌈장|참치액|참치액젓|멸치액젓|까나리액젓|새우젓|굴소스|케첩|물엿|미림|맛술|MSG|미원|파슬리|.*꼬치|.*냄비|.*식용유)$/;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -297,7 +302,7 @@ function one(r){
   const nums=[['재료',names(r).length+'가지'],['순서',r.steps.length+'단계'],['분량',r.serves&&r.serves.length<9?r.serves:''],['방송',yr?yr[0]+'년':'']].filter(x=>x[1]);
   $('#one').innerHTML=`<div class="scene p${I(r.cat)}">${art(r.cat)}<a class="sq" href="#${last}" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a><button type="button" class="sq" id="fav" aria-pressed="${f}" aria-label="찜"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z"/></svg></button></div>
 <header class="id"><div class="a">${tile(r.cat)}<div><h1>${E(r.name)}</h1>${r.aka?`<p>${E(r.aka)}</p>`:''}<p>${E(r.chef)}, ${E(r.cat)}</p></div></div><dl class="nums">${nums.map(([t,v])=>`<div><dt>${t}</dt><dd>${E(v)}</dd></div>`).join('')}</dl></header>
-${r.intro?`<p class="intro">${E(r.intro)}</p>`:''}${r.miss?`<p class="warn">${E(r.miss)}: ${r.links.some(l=>/youtu/.test(l[1]))?'비어 있는 부분은 아래 영상에서 확인하세요.':'원문에 없어 비워 두었습니다.'}</p>`:''}
+${r.intro?`<p class="intro">${E(r.intro)}</p>`:''}${r.miss?`<p class="warn">${E(r.miss)}: ${r.links.some(l=>/youtu/.test(l[1]))?'비어 있는 부분은 아래 영상에서 확인하세요.':'원문에 없어 비워 두었습니다.'}</p>`:''}${tv(r.video)}
 <div class="cook"><section class="ing"><div class="h"><h2>재료</h2><span>${E(r.serves||'')}</span></div><div class="box">${r.groups.map(([t,g],a)=>`${t=='재료'?'':`<h3>${E(t)}</h3>`}<ul>${g.map(([n,q],b)=>li('i'+a+'-'+b,`<span>${E(n)}</span>${q?`<b>${E(q)}</b>`:''}`)).join('')}</ul>`).join('')}</div>${/\d[Tt]/.test(amt)?'<p class="unit">T는 밥숟가락, t는 작은술</p>':''}</section>
 <section class="steps"><div class="h"><h2>만드는 법</h2><span id="left"></span></div><div class="jump" role="group" aria-label="단계로 이동">${r.steps.map((_,i)=>`<button type="button" data-j="${i}" aria-label="${i+1}단계로 이동">${i+1}</button>`).join('')}</div>${det.some(Boolean)?'<p class="lead">굵은 글씨는 원 레시피, 아래 설명은 초보자를 위해 덧붙인 일반 조리 요령입니다.</p>':''}<ol>${r.steps.map((s,i)=>li('s'+i,`<em>${i+1}</em><span>${hot(s)}</span>`,extra(i),` id="st${i}"`)).join('')}</ol>
 ${r.tips?`<div class="tips">${r.tips.map(t=>`<p>${E(t)}</p>`).join('')}</div>`:''}<div class="see">${(r.see||[]).map(i=>by[i]?`<a href="#${E(i)}">${E(by[i].name)} 레시피 보기${CH}</a>`:'').join('')}</div></section></div>
@@ -325,6 +330,7 @@ function route(){
   if(!r)last=v=='home'?'menu':h;
   shown=r?'':last;
   for(const m of['home','cat','one',...MORE])$('#'+m).hidden=m!=v;
+  if(!r)$('#one').innerHTML='';
   $('#tabs').hidden=!!r;$('#cookbar').hidden=!r;
   const tab=MORE.includes(last)?last:'menu';
   $$('#tabs a').forEach(a=>a.hash=='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
