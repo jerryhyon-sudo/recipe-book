@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>편스토랑 레시피북</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="어남선생, 이연복, 차승원의 레시피를 종류별로 찾아 따라 하는 레시피북">
+<meta name="description" content="어남선생, 이연복, 차승원, 김수미의 레시피를 종류별로 찾아 따라 하는 레시피북">
 <meta property="og:title" content="편스토랑 레시피북"><meta property="og:description" content="메뉴를 고르면 재료와 순서가 열립니다"><meta property="og:type" content="website">
 <meta name="theme-color" content="#eff4ff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="레시피북"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -99,7 +99,7 @@ h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 .stat{flex:0 0 min(200px,56vw);scroll-snap-align:start;position:relative;overflow:hidden;height:206px;border-radius:24px;padding:16px;color:#fff;text-decoration:none;box-shadow:0 12px 24px #3a5bb033}
 .stat b{display:block;font-size:19px;font-weight:600}.stat strong{display:block;font-size:34px;font-weight:800;line-height:1.1}.stat p{font-size:14px;line-height:1.35}
 .stat svg{position:absolute;right:-8px;bottom:-10px;width:104px;height:104px;filter:drop-shadow(0 8px 10px #0004)}.stat svg+svg{right:auto;left:14px;bottom:10px;width:54px;height:54px}
-.s0{background:linear-gradient(150deg,#5b83f7,#2c55d8)}.s1{background:linear-gradient(150deg,#e8702c,#c4480c)}.s2{background:linear-gradient(150deg,#8c6cf0,#5f3fd0)}
+.s0{background:linear-gradient(150deg,#5b83f7,#2c55d8)}.s1{background:linear-gradient(150deg,#e8702c,#c4480c)}.s2{background:linear-gradient(150deg,#8c6cf0,#5f3fd0)}.s3{background:linear-gradient(150deg,#1f9d8a,#0d6e60)}
 /* 안내 */
 .box{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:18px;margin-top:16px}
 .setup ol{counter-reset:n;margin-top:8px}.setup li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:12px;padding:7px 0;font-size:17px}
@@ -149,7 +149,8 @@ h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 #cookbar>div{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
 #cookbar p{font-size:14px;color:var(--sub);line-height:1.3}#cookbar p b{display:block;font-size:21px;font-weight:800;color:var(--ink)}
 #go{height:54px;flex:0 1 220px;border-radius:18px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;box-shadow:0 8px 18px #3563e94d}
-@media(max-width:360px){.chips{gap:5px}.chips button{padding:0 10px}#cats{gap:8px 5px}#cats a{font-size:13px}h1{font-size:20px;letter-spacing:-.04em}#hero .b{display:none}}
+@media(max-width:440px){.who{gap:5px}.who button{flex:1 1 auto;padding:0 4px;font-size:15px}}
+@media(max-width:360px){.chips{gap:5px}.chips button{padding:0 10px}.who button{padding:0 2px}#cats{gap:8px 5px}#cats a{font-size:13px}h1{font-size:20px;letter-spacing:-.04em}#hero .b{display:none}}
 @media(max-height:740px){#hero .b{display:none}}
 @media(min-width:820px){#cats{grid-template-columns:repeat(10,minmax(0,1fr))}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}.search{max-width:560px}.cook{display:grid;grid-template-columns:5fr 8fr;gap:28px;align-items:start}.scene{margin-inline:0}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:auto}}
@@ -197,6 +198,7 @@ h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 <div><h2>어남선생 레시피의 근거</h2><ul><li>공식 레시피: KBS가 영상 설명란에 올린 재료와 순서</li><li>공식 재료에 순서를 보완: 순서 뒷부분은 영상 요약이나 재현 글</li><li>재현 레시피: 시청자가 만든 글이라 방송 분량과 조금 다를 수 있음</li><li>영상 요약 레시피: 조리 영상의 자동 요약</li></ul></div>
 <div><h2>이연복 레시피의 근거</h2><ul><li>공식 레시피: 유튜브 이연복의 복주머니와 알토란이 영상 설명란에 올린 재료와 순서</li><li>방송 레시피 정리 글: 현지에서 먹힐까 중국편 메뉴를 정리한 글</li><li>재현 레시피: 냉장고를 부탁해, 오늘 뭐 먹지 등을 보고 시청자가 만든 글이라 방송 분량과 다를 수 있음</li><li>영상 설명의 끝부분을 읽지 못한 메뉴가 있음. 담기 같은 짧은 마무리는 앞 내용에 맞춰 적었고, 중요한 순서나 분량이 빠지면 일부 미확인으로 표시</li></ul></div>
 <div><h2>차승원 레시피의 근거</h2><p>방송 화면이 아니라 방송을 정리한 기사입니다. 분량이 비어 있으면 기사에 수치가 없는 경우입니다.</p></div>
+<div><h2>김수미 레시피의 근거</h2><ul><li>방송 정리 기사: 수미네 반찬 방송 내용을 정리한 기사. 기사에 수치가 없으면 분량을 비워 두었음</li><li>공식 레시피: 익스큐수미 프로그램 계정이 만개의레시피에 올린 글</li><li>재현 레시피: 시청자가 만든 글이라 방송 분량과 다를 수 있음</li><li>수미네 반찬에서 다른 셰프나 출연자가 만든 메뉴는 뺐음</li></ul></div>
 <div><h2>출처</h2><p><a href="https://www.youtube.com/playlist?list=PLg2BLEVqgZxV3fGRjFyLxN87pv8Kku9nl">KBS 어남선생 재생목록</a>, <a href="https://www.youtube.com/channel/UCaAka9CN4naD3FzHX6AvpqA">이연복의 복주머니</a>, <a href="https://m.10000recipe.com">만개의레시피</a>, <a href="https://www.chefclip.kr">셰프클립</a>, 메뉴별 기사. 영상을 모두 조회하지는 못해 빠진 메뉴가 더 있을 수 있습니다.</p></div>
 </div></section>
 </main>
@@ -213,8 +215,8 @@ h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
 const url=u=>/^https:\/\//.test(u)?E(u):'#';
 const CATS=['고기','닭','국과 찌개','해산물','반찬과 전','분식','면','밥과 죽','간식과 빵','소스와 양념'];
-const CHEFS=['어남선생','이연복','차승원'];
-const NOTE={'어남선생':'류수영의 집밥','이연복':'중식과 집밥','차승원':'편스토랑 연말특집'};
+const CHEFS=['어남선생','이연복','차승원','김수미'];
+const NOTE={'어남선생':'류수영의 집밥','이연복':'중식과 집밥','차승원':'편스토랑 연말특집','김수미':'수미네 반찬과 집밥'};
 const SEASON=/^(소금|굵은소금|맛소금|꽃소금|천일염|설탕|간장|진간장|양조간장|국간장|맛간장|식초|참기름|들기름|식용유|물|찬물|통깨|깨|깨소금|후추|통후추|후춧가루|올리고당|치킨스톡|다진 마늘|다진 생강|생강|마늘|통마늘|고춧가루|고추장|된장|쌈장|참치액|참치액젓|멸치액젓|까나리액젓|새우젓|굴소스|케첩|물엿|미림|맛술|MSG|미원|파슬리|.*꼬치|.*냄비|.*식용유)$/;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
