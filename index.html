@@ -87,6 +87,8 @@ h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 .row em{font-style:normal;font-weight:800;font-size:15px;white-space:nowrap}
 .miss{display:inline-block;font-size:13px;font-weight:600;border-radius:8px;padding:1px 8px;background:#fff0d6;color:#8a4b00;margin-top:3px}
 .prog{display:block;height:7px;border-radius:4px;background:var(--line);margin-top:7px;overflow:hidden}.prog span{display:block;height:100%;background:var(--blue);border-radius:4px}
+.ask{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 18px;border-radius:18px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;text-align:left;box-shadow:0 8px 18px #3563e94d}
+.ans{white-space:pre-line;font-size:17px;line-height:1.6}.ans b{display:block;color:var(--blue);font-weight:600;font-size:15px;margin-bottom:6px}
 .none{padding:22px 18px;color:var(--sub);background:var(--card);border-radius:20px;box-shadow:var(--sh);margin-top:16px;max-width:42em}
 .more{padding-top:22px}.more ul{background:var(--card);border-radius:20px;padding:6px 18px;box-shadow:var(--sh)}.more li+li{border-top:1px solid var(--line)}.more li{padding:4px 0}.more li a{display:inline-block;padding:9px 0}.more small{font-size:14px;color:var(--sub);margin-left:8px}
 /* 날짜 */
@@ -177,7 +179,7 @@ h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 </svg>
 <main id="home">
 <header class="hd"><a class="av" href="#info" aria-label="안내 보기"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#egg"/></svg></a><div><p id="total">레시피를 불러오는 중</p><h1>오늘 뭐 해 먹을까요?</h1></div><a class="sq" href="#favs" aria-label="찜 보기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z"/></svg></a></header>
-<div class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="메뉴, 재료, 셰프" aria-label="메뉴, 재료, 셰프로 찾기" autocomplete="off" enterkeyhint="search"><button type="button" id="filter" aria-label="조건 고르기" aria-expanded="false" aria-controls="panel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v5M6 13v7M12 4v9M12 17v3M18 4v3M18 11v9M3.500 11h5M9.500 15h5M15.500 9h5"/></svg></button></div>
+<div class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="메뉴, 재료, 문장으로 찾기" aria-label="메뉴, 재료, 셰프, 문장으로 찾기" autocomplete="off" enterkeyhint="search"><button type="button" id="filter" aria-label="조건 고르기" aria-expanded="false" aria-controls="panel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v5M6 13v7M12 4v9M12 17v3M18 4v3M18 11v9M3.500 11h5M9.500 15h5M15.500 9h5"/></svg></button></div>
 <div id="panel" hidden><b>조건</b><div class="chips" id="conds"></div></div>
 <div class="chips who" role="group" aria-label="셰프"></div>
 <div id="browse"><div id="hero"></div>
@@ -259,12 +261,78 @@ function picks(ok,n=0){
   return out;
 }
 const easy=L=>L.filter(r=>!r.miss&&r.cat!='소스와 양념').sort((a,b)=>a.steps.length-b.steps.length||names(a).length-names(b).length);
+/* 문장 검색: 낱말이 모두 맞는 메뉴가 없을 때 문장에서 재료와 조건을 골라 찾는다 */
+const HOT=/고추|고춧|두반장|매운|라유|불닭/,has=(r,x)=>r.names.some(n=>n.includes(x));
+const RULES=[
+  [/안\s*매운|안\s*맵|맵지\s*않|덜\s*매운|순한|아이|아기|애들/,'맵지 않은 메뉴',r=>!r.names.some(n=>HOT.test(n))&&!HOT.test(r.name)],
+  [/간단|쉬운|쉽게|쉽고|빨리|빠른|빠르게|금방|초보|귀찮/,'6단계 이하',r=>r.steps.length<7],
+  [/국물|찌개|해장|(^|\s)(탕|국)(?=\s|$)/,'국과 찌개',r=>r.cat=='국과 찌개'],
+  [/(^|\s)(전|부침개|부침)(?=\s|$)/,'전',r=>/(전|부침개|부침)$/.test(r.name)&&r.cat=='반찬과 전'],
+  [/반찬/,'반찬과 전',r=>r.cat=='반찬과 전'],
+  [/간식|디저트/,'간식과 빵, 분식',r=>/간식|분식/.test(r.cat)],
+  [/면\s*요리|국수\s*요리/,'면',r=>r.cat=='면'],
+  [/고기\s*요리/,'고기, 닭',r=>/고기|닭/.test(r.cat)],
+  [/해산물|생선/,'해산물',r=>r.cat=='해산물']];
+const FILL=/^(하지|할까|많은데|많아|많은|뭐|뭘|무엇|무슨|어떤|있는|있어|있나|있을까|없어|없나|요리|음식|메뉴|레시피|추천|추천해|해줘|해줘요|알려줘|알려|만들|만드는|만들기|만들어|만들수|수|수있는|할|하는|먹을|먹고|먹기|먹는|좋은|싶어|싶은|싶은데|오늘|내일|저녁|아침|점심|냉장고|집에|집|남은|남았는데|넣은|넣고|들어간|들어가는|쓰는|이용한|활용한|찌개|탕|국|전|부침개|부침|안|않은|않고|매운|매콤한|맵지|덜|순한|국물|반찬|간식|디저트|빨리|빠른|빠르게|금방|쉬운|쉽게|쉽고|간단|간단한|간단하게|간단히|초보|초보자|초보자도|아이|아이가|아이들|아이랑|아기|해장|좀|것|거|게|건|때|날|더|잘|나|내|그|이|저|및|또는|같은|종류|방법|어떻게|가능한|되는|됩니다|만으로|둘|다)$/;
+const TAIL=/(이랑|하고|으로|에서|까지|부터|이나|만|로|에|을|를|이|가|은|는|도|과|와|랑|의|나)$/;
+function guess(q){
+  let t=q.replace(/[?!.,~]/g,' ').replace(/계란/g,'달걀').toLowerCase();const no=[],say=[],use=RULES.filter(x=>x[0].test(t));
+  const known=w=>{for(const x of[w,w.replace(TAIL,''),w.replace(TAIL,'').replace(TAIL,'')])if(x&&!FILL.test(x)&&(x.length>1||/^(닭|무|파|콩|굴|게|김|떡|밥|면|회|햄)$/.test(x))&&R.some(r=>x.length>1?r.key.includes(x):has(r,x)||r.name.includes(x)))return x;return''};
+  t=t.replace(/(\S+)\s*(빼고|빼|없이|말고|제외하고|제외한|제외)(?=\s|$)/g,(m,w)=>{if(!R.some(r=>has(r,w)))w=w.replace(TAIL,'');if(w)no.push(w);return' '});
+  const w=[...new Set(t.split(/\s+/).filter(x=>x&&!FILL.test(x)).map(known).filter(Boolean))];
+  if(!w.length&&!use.length&&!no.length)return null;
+  const hit=(r,x)=>norm(r.name).includes(x)?2:r.key.includes(x)?1:0;
+  const L=R.filter(r=>pass(r)&&use.every(u=>u[2](r))&&!no.some(x=>r.key.includes(norm(x)))&&(w.length||r.cat!='소스와 양념')).map(r=>{const h=w.map(x=>hit(r,x));return[h.filter(Boolean).length*10+h.reduce((a,b)=>a+b,0)-(r.miss?.5:0),r,h.filter(Boolean).length]}).filter(x=>!w.length||x[2]).sort((a,b)=>b[0]-a[0]||a[1].steps.length-b[1].steps.length);
+  const top=L[0]?.[2]||0,out=L.filter(x=>x[2]==top).slice(0,20).map(x=>x[1]);
+  if(w.length)say.push(w.join(', '));say.push(...use.map(u=>u[1]),...no.map(x=>x+' 제외'));
+  return{L:out,say:say.join(' / '),part:top<w.length};
+}
+/* AI 질문: 레시피 목록을 함께 보내고, 분량과 순서는 AI가 필요한 레시피만 꺼내 읽는다 */
+const AI_URL='';
+let AI=null,ans=null,stop=null,talk=[];
+const RULE=`당신은 한국어 레시피북의 검색 도우미다. 아래 목록에 있는 레시피만 근거로 답한다.
+- 목록 한 줄은 id|메뉴|셰프|종류|단계 수|재료 순서다. 분량, 순서, 조리 요령, 불 세기를 말하기 전에는 반드시 read_recipes로 해당 레시피를 읽는다.
+- 읽은 레시피에 없는 분량이나 시간은 지어내지 말고 레시피에 없다고 말한다. 대체 재료처럼 일반 요리 상식으로 답할 때는 레시피 내용이 아니라고 밝힌다.
+- 조리 시간은 자료에 없다. 빠른 메뉴를 물으면 단계 수가 적은 것을 고르고 그렇게 골랐다고 말한다.
+- 맞는 메뉴가 없으면 없다고 말하고 가장 가까운 메뉴를 권한다. 요리와 무관한 질문은 레시피 질문을 해 달라고 한 문장으로 답한다.
+- 존댓말로 결론부터 짧게, 다섯 문장 이내의 일반 글로 쓴다. 마크다운, 가운데점, id는 본문에 쓰지 않는다.
+- 맨 마지막 줄에 관련 레시피 id를 관련 높은 순서로 최대 8개, [[id,id]] 형식으로 적는다. 없으면 [[]]로 적는다.`;
+/* 중계 서버(worker 폴더)용: 무료 한도를 아끼려고 전체는 이름만, 관련 있어 보이는 8개만 내용까지 보낸다 */
+async function relay(q,signal){
+  const A=R.filter(pass),w=q.split(/\s+/).map(norm),near=[...new Set([...A.filter(r=>w.every(x=>r.key.includes(x))),...(guess(q)?.L||[])])].slice(0,8);
+  const list=A.filter(r=>r.cat!='소스와 양념').map(r=>[r.id,r.name,r.chef,r.steps.length].join('|')).join('\n');
+  const full=near.map(r=>[r.id+' '+r.name+' ('+r.chef+')','재료: '+r.groups.flatMap(g=>g[1].map(i=>i.join(' ').trim())).join(', '),'순서: '+r.steps.map((s,i)=>i+1+') '+s).join(' '),r.miss?'원문에 없는 부분: '+r.miss:''].join('\n')).join('\n\n').slice(0,9000);
+  const x=await fetch(AI_URL,{method:'POST',signal,headers:{'content-type':'application/json'},body:JSON.stringify({q:q.slice(0,300),list,full})});
+  if(!x.ok)throw{code:x.status==429?'rate_limited':'relay'};
+  return x.json();
+}
+const clean=t=>t.replace(/\[\[[^\]]*\]?\]?\s*$/,'').replace(/\*\*/g,'').replace(/·/g,', ').trim();
+const reply=()=>`<div class="box ans" aria-live="polite"><b>${ans.busy?'AI가 레시피를 살펴보는 중':'AI 답변'}</b>${E(ans.text)}</div>${ans.ids.length?head('관련 레시피 '+ans.ids.length)+rows(ans.ids.map(i=>by[i])):''}`;
+async function ask(q){
+  stop?.abort();const c=stop=new AbortController(),me=ans={q,text:'',ids:[],busy:true},show=()=>{if(ans==me&&$('#q').value.trim()==q&&shown=='menu')home()};show();
+  const L=R.filter(pass).map(r=>[r.id,r.name+(r.aka?`(${r.aka})`:''),r.chef,r.cat,r.steps.length,names(r).join(',')].join('|')).join('\n');
+  try{
+    const o=AI==relay?await relay(q,c.signal):await AI([...talk.slice(-4),{role:'user',content:`${RULE}\n\n<목록>\n${L}\n</목록>\n\n앞선 대화가 있어도 이번 질문과 무관하면 무시한다.\n질문: ${q}`}],{signal:c.signal,modelTier:'default',
+      onText:({text})=>{me.text=clean(text);show()},
+      tools:[{name:'read_recipes',description:'레시피의 재료, 분량, 조리 순서, 요령을 읽는다. 한 번에 최대 6개.',inputSchema:{type:'object',properties:{ids:{type:'array',items:{type:'string'}}},required:['ids']},execute:({ids})=>(Array.isArray(ids)?ids:[]).slice(0,6).filter(i=>by[i]).map(i=>{const r=by[i];return{id:i,메뉴:r.name,셰프:r.chef,인분:r.serves,재료:r.groups,순서:r.steps,일반요령:DET[i],팁:r.tips,미확인:r.miss}})}]});
+    const m=o.text.match(/\[\[([^\]]*)\]?\]?\s*$/);
+    me.text=clean(o.text)||'답을 만들지 못했습니다. 질문을 조금 바꿔 다시 물어봐 주세요.';me.ids=[...new Set((m?m[1]:'').split(',').map(x=>x.trim()))].filter(i=>by[i]).slice(0,8);
+    talk.push({role:'user',content:q},{role:'assistant',content:me.text});
+  }catch(e){
+    if(c.signal.aborted)return;
+    if(e?.code=='not_granted'){AI=null;ans=null;if($('#q').value.trim()==q&&shown=='menu')home();return}
+    me.text=e?.code=='rate_limited'?AI==relay?'오늘의 무료 AI 사용량을 다 썼거나 질문이 몰렸습니다. 잠시 뒤에 다시 물어봐 주세요.':'지금은 AI 사용 한도에 걸렸습니다. 잠시 뒤에 다시 물어봐 주세요.':'AI 답변을 받지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.';me.fail=true}
+  me.busy=false;show();
+}
 function home(){
   const w=$('#q').value.trim().split(/\s+/).filter(Boolean).map(norm),A=R.filter(pass);
   $('#browse').hidden=!!w.length;$('#found').hidden=!w.length;
   if(w.length){
     const L=A.filter(r=>w.every(x=>r.key.includes(x))),P=full||short?[]:U.filter(r=>(!chef||r.chef==chef)&&w.every(x=>norm(r.name).includes(x)));
-    $('#found').innerHTML=(groups(L)+missing(P))||'<p class="none">조건에 맞는 레시피가 없습니다. 검색어를 줄이거나 셰프를 전체로 바꿔 보세요.</p>';return}
+    const q=$('#q').value.trim(),mine=AI&&ans?.q==q,G=L.length||P.length?null:guess(q);
+    const top=!AI?'':mine?reply()+(ans.fail?'<button type="button" class="ask">다시 물어보기</button>':''):`<button type="button" class="ask"><span>AI에게 물어보기</span>${CH}</button>`;
+    if(mine&&(ans.busy||ans.ids.length&&!L.length)){$('#found').innerHTML=top;return}
+    $('#found').innerHTML=top+((groups(L)+missing(P))||(G?.L.length?head('문장에서 찾은 메뉴 '+G.L.length)+`<p class="lead">찾은 조건: ${E(G.say)}${G.part?'. 모두 맞는 메뉴가 없어 일부만 맞는 메뉴입니다.':''}</p>`+rows(G.L):mine?'':'<p class="none">조건에 맞는 레시피가 없습니다. 검색어를 줄이거나 셰프를 전체로 바꿔 보세요.</p>'));return}
   const p=picks(pass);
   $('#hero').innerHTML=p[0]?hero(p[0],'오늘의 메뉴'):'';
   $('#cats').innerHTML=CATS.map((c,i)=>{const n=A.filter(r=>r.cat==c).length;return`<a class="${n?'':'no'}" href="#cat-${i}"><span class="t${i}">${art(c)}</span>${c}<small>${n}개</small></a>`}).join('');
@@ -344,7 +412,8 @@ $('#cats').addEventListener('click',e=>{const a=e.target.closest('a');if(a)delet
 $('#cheflist').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){chef=a.dataset.go;delete pos['cat-all']}});
 $('#tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash.slice(1)==shown)scrollTo(0,0)});
 $('#q').addEventListener('input',home);
-$('#q').addEventListener('keydown',e=>{if(e.key=='Enter')e.target.blur()});
+$('#q').addEventListener('keydown',e=>{if(e.key!='Enter'||e.isComposing)return;e.target.blur();const q=e.target.value.trim();if(AI&&ans?.q!=q&&(/\s\S+\s|\?$/.test(q)||q&&!$('#found .row')))ask(q)});
+$('#found').addEventListener('click',e=>{if(e.target.closest('.ask'))ask($('#q').value.trim())});
 $('#filter').addEventListener('click',()=>{const p=$('#panel');p.hidden=!p.hidden;$('#filter').setAttribute('aria-expanded',!p.hidden)});
 const redraw=()=>{chips();if(shown=='menu')home();else cat(shown)};
 $('#conds').addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.cond;if(!c)return;if(c=='full')full=!full;else short=!short;redraw();$(`[data-cond=${c}]`).focus({preventScroll:true})});
@@ -360,9 +429,10 @@ $('#go').addEventListener('click',()=>{const r=by[location.hash.slice(1)];if(!r)
   started=true;mark(r);if(n>=0)toStep(n)});
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}),opt=f=>get(f).catch(()=>null);
 Promise.all([get('recipes.json'),get('pending.json'),opt('details.json'),opt('photos.json')]).then(([a,b,c,d])=>{
-  R=a;U=b;DET=c||{};PH=d||PH;for(const r of R){by[r.id]=r;r.main=main(r);r.key=norm([r.name,r.aka,r.chef,r.chef=='어남선생'?'류수영':'',r.cat,...r.groups.flatMap(g=>g[1].map(i=>i[0]))].join(' '))}
+  R=a;U=b;DET=c||{};PH=d||PH;for(const r of R){by[r.id]=r;r.main=main(r);r.names=names(r).map(norm);r.key=norm([r.name,r.aka,r.chef,r.chef=='어남선생'?'류수영':'',r.cat,...r.groups.flatMap(g=>g[1].map(i=>i[0]))].join(' '))}
   $('#total').textContent=`레시피 ${R.length}종`;$('#nall').textContent=R.length+'종';$('#nmiss').textContent=U.length+'종';
   route();
+  if(AI_URL&&LIVE){AI=relay;$('#q').placeholder='메뉴, 재료, AI에게 질문'}
 }).catch(()=>{$('#browse').hidden=true;$('#found').hidden=false;$('#found').innerHTML='<p class="none">메뉴를 불러오지 못했습니다. 앱을 닫았다가 다시 열어 주세요.</p>'});
 }
 </script>
