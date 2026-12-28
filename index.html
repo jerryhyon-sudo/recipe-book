@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="어남선생, 이연복, 차승원, 김수미의 레시피를 종류별로 찾아 따라 하는 레시피북">
 <meta property="og:title" content="편스토랑 레시피북"><meta property="og:description" content="메뉴를 고르면 재료와 순서가 열립니다"><meta property="og:type" content="website">
-<meta name="theme-color" content="#eff4ff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="레시피북"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <link rel="preload" href="Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,186 +12,161 @@
 @font-face{font-family:Pretendard;font-weight:400;font-display:swap;src:url(Pretendard-Regular.woff2) format("woff2")}
 @font-face{font-family:Pretendard;font-weight:600;font-display:swap;src:url(Pretendard-SemiBold.woff2) format("woff2")}
 @font-face{font-family:Pretendard;font-weight:800;font-display:swap;src:url(Pretendard-ExtraBold.woff2) format("woff2")}
-:root{color-scheme:light;--bg:#eff4ff;--card:#fff;--ink:#141b34;--sub:#5c6782;--line:#e6ebf7;--blue:#3563e9;--soft:#e8eeff;--ok:#14784a;--hot:#c2410c;--sh:0 6px 22px #3a5bb01f;--pad:max(18px,4vw)}
+@font-face{font-family:Batang;font-display:swap;src:url(GowunBatang-Regular.woff2) format("woff2")}
+@font-face{font-family:Batang;font-display:swap;src:url(GowunBatang-Latin.woff2) format("woff2");unicode-range:U+0020-007E}
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#171614;--sub:#6f6a64;--line:#e9e7e3;--soft:#f6f4f0;--clay:#cf8a64;--rust:#a2502a;--btn:#1b1a19;--serif:Batang,"Apple Myungjo","Noto Serif KR",serif;--pad:max(20px,4vw)}
 *{box-sizing:border-box;min-width:0}
+img{height:auto}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0;min-height:100vh;color:var(--ink);font:400 16px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;background:radial-gradient(420px 380px at 100% 0,#c9d9ff,#c9d9ff00),radial-gradient(360px 420px at 0 560px,#d6f3ee,#d6f3ee00),var(--bg);background-repeat:no-repeat}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 main{padding-top:env(safe-area-inset-top,0px);max-width:1120px;margin:auto;padding-inline:var(--pad)}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}img{display:block}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;background:none;border:0;padding:0}
-a{color:var(--blue)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
-.t0{background:#ffe0dd}.p0{background:linear-gradient(165deg,#ffe0dd,#ffb9b2)}
-.t1{background:#ffe9cb}.p1{background:linear-gradient(165deg,#ffe9cb,#ffcb8a)}
-.t2{background:#e5dfff}.p2{background:linear-gradient(165deg,#e5dfff,#bfb0ff)}
-.t3{background:#d8e8ff}.p3{background:linear-gradient(165deg,#d8e8ff,#a3c8fb)}
-.t4{background:#dbf3dd}.p4{background:linear-gradient(165deg,#dbf3dd,#a6dcab)}
-.t5{background:#ffdcec}.p5{background:linear-gradient(165deg,#ffdcec,#ffb0d2)}
-.t6{background:#fff0c4}.p6{background:linear-gradient(165deg,#fff0c4,#ffdb80)}
-.t7{background:#e0e4ff}.p7{background:linear-gradient(165deg,#e0e4ff,#b5bdfb)}
-.t8{background:#f6e3d0}.p8{background:linear-gradient(165deg,#f6e3d0,#e6bf97)}
-.t9{background:#efdffb}.p9{background:linear-gradient(165deg,#efdffb,#d6b3f2)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+h1{font-size:31px;line-height:1.25}h2{font-size:23px;line-height:1.3}
 /* 머리 */
-.hd{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding-top:14px}
-.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(150deg,#7ea2ff,#3563e9);display:grid;place-items:center}.av svg{width:38px;height:38px}
-.hd p{color:var(--sub);font-size:14px;line-height:1.3}
-h1{font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
-.sq{width:46px;height:46px;border-radius:15px;background:var(--card);box-shadow:var(--sh);display:grid;place-items:center;color:var(--ink);flex:none}
-.search{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;position:relative;background:var(--card);border-radius:18px;box-shadow:var(--sh);margin-top:14px;padding:5px}
-.search>.ic{position:absolute;left:16px;top:17px;color:var(--sub);pointer-events:none}
-#q{width:100%;height:46px;border:0;background:none;padding:0 8px 0 44px;font-size:17px;outline-offset:-3px;border-radius:14px;-webkit-appearance:none;appearance:none}
+.hd{display:flex;justify-content:space-between;gap:14px;align-items:center;padding-top:18px}.hd>div{flex:1}
+.hd p{color:var(--sub);font-size:14px;line-height:1.4}
+.sq{width:46px;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.search{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;position:relative;border:1px solid #d9d5cf;border-radius:16px;margin-top:16px;padding:4px;background:var(--card)}
+.search>.ic{position:absolute;left:16px;top:16px;color:var(--sub);pointer-events:none}
+#q{width:100%;height:46px;border:0;background:none;padding:0 8px 0 44px;font-size:17px;outline-offset:-2px;border-radius:12px;-webkit-appearance:none;appearance:none}
 #q::placeholder{color:var(--sub);opacity:1}
-#filter{position:relative;width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center}
-#filter.has::after{content:"";position:absolute;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:#ff5d4a;border:2px solid #fff}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
-.chips button{height:44px;padding:0 14px;border-radius:14px;background:var(--card);box-shadow:0 2px 8px #3a5bb014;white-space:nowrap;border:1.500px solid transparent}
-.chips [aria-pressed=true]{background:var(--blue);color:#fff;font-weight:600}
-#panel{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:12px 14px 14px;margin-top:10px}#panel b{font-weight:600}#panel .chips{margin-top:8px}#panel button{background:var(--soft)}#panel [aria-pressed=true]{background:var(--blue)}
-.h{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-top:12px}
-h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
-.h a{flex:none;font-weight:600;font-size:15px;text-decoration:none;min-height:44px;display:flex;align-items:center}.h span{color:var(--sub);font-size:15px}
-/* 파란 대표 카드 */
-.hero{position:relative;overflow:hidden;display:block;background:linear-gradient(135deg,#4c79f5,#2c55d8);color:#fff;border-radius:24px;padding:15px;margin-top:14px;text-decoration:none;box-shadow:0 12px 26px #3563e94d}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:#ffffff14}.hero::before{width:190px;height:190px;right:-50px;top:-70px}.hero::after{width:130px;height:130px;right:60px;bottom:-80px}
-.hero>div{position:relative;z-index:1}
-.hero .a{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center}
-.hero .tile{width:58px;height:58px;background:#ffffff2e;border:1.500px solid #ffffff66}
-.hero small{font-size:14px;display:block;line-height:1.35}.hero b{display:block;font-size:20px;font-weight:800;line-height:1.25}
-.hero .sq{box-shadow:none;color:var(--blue)}
-.hero .b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;background:#ffffff24;border-radius:14px;padding:9px 13px;margin-top:12px;font-weight:600;font-size:15px}
-.hero .b span{display:flex;align-items:center;gap:6px}.hero .b .ic{width:18px;height:18px}
-.tile{display:grid;place-items:center;border-radius:50%;width:56px;height:56px;flex:none}.tile svg{width:74%;height:74%;filter:drop-shadow(0 2px 3px #0003)}
+#filter{position:relative;width:46px;height:46px;border-radius:12px;display:grid;place-items:center}
+#filter.has::after{content:"";position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--clay)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chips button{height:44px;padding:0 14px;border-radius:13px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.chips [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
+#panel{border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;margin-top:10px}#panel b{font-weight:600}#panel .chips{margin-top:8px}
+.h{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-top:26px;margin-bottom:4px}
+.h a{flex:none;font-size:15px;color:var(--sub);text-decoration:none;min-height:44px;display:flex;align-items:center}.h span{color:var(--sub);font-size:15px}
+/* 대표 메뉴: 접시 사진이 오른쪽 위로 넘친다 */
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;margin:18px calc(-1*var(--pad)) 0;padding:0 var(--pad);text-decoration:none}
+.plate{border-radius:50%;object-fit:cover;background:var(--soft);aspect-ratio:1}
+.hero .plate{position:absolute;right:-56px;top:0;width:min(300px,74vw)}
+.hero>div{position:relative;max-width:calc(100% - 20px);padding-top:206px}
+.hero small{display:inline-block;font-size:14px;color:var(--sub);background:#fff;border-radius:8px;padding:1px 8px 1px 0}.hero b{display:block;font:400 34px/1.2 var(--serif);letter-spacing:-.03em;margin-top:2px}
+.nums{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:14px}.nums dt{font-size:14px;color:var(--sub);line-height:1.4}.nums dd{font-size:17px;font-weight:600;line-height:1.4}
+.tile{display:block;border-radius:16px;width:68px;height:68px;object-fit:cover;background:var(--soft)}
 /* 종류 */
-#cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px}
-#cats a{color:inherit;text-decoration:none;text-align:center;font-size:13.500px;letter-spacing:-.05em;font-weight:600;line-height:1.2;display:block;margin-inline:-3px}#cats span{margin-inline:3px;width:auto!important}
-#cats span{display:grid;place-items:center;aspect-ratio:1;max-height:76px;width:100%;border-radius:20px;margin-bottom:5px}#cats svg{width:66%;height:66%;filter:drop-shadow(0 3px 4px #0003)}
-#cats small{display:block;font-weight:400;font-size:13px;color:var(--sub)}#cats .no{opacity:.4}
-/* 그림 카드 */
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding:2px var(--pad) 22px;margin-bottom:-14px;scroll-padding-inline:var(--pad)}.strip::-webkit-scrollbar{display:none}
-.pc{flex:0 0 min(262px,76vw);scroll-snap-align:start;background:var(--card);border-radius:22px;box-shadow:var(--sh);color:inherit;text-decoration:none;overflow:hidden}
-.pic{position:relative;display:block;height:128px;overflow:hidden}
-.pic::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#ffffff57;left:50%;top:18px;margin-left:-75px}
-.pic svg{position:absolute;width:104px;height:104px;left:50%;top:16px;margin-left:-52px;filter:drop-shadow(0 8px 8px #0003)}
-.ok{position:absolute;left:10px;top:10px;background:#fff;color:var(--ok);font-size:13px;font-weight:600;border-radius:10px;padding:3px 9px}.ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#1fa463;margin-right:5px;vertical-align:1px}
-.pc .x{padding:11px 14px 14px}.pc .n{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pc b{font-size:17px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc .n span{flex:none;font-weight:600;font-size:14px}
-.pc p{color:var(--sub);font-size:14px}
-.tg{display:flex;gap:6px;margin-top:8px;overflow:hidden}.tg span{background:var(--soft);color:#2850c7;font-size:13px;font-weight:600;border-radius:8px;padding:2px 8px;white-space:nowrap}
-/* 줄 카드 */
-.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
-.row a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:20px;box-shadow:0 3px 12px #3a5bb014;padding:11px 14px 11px 11px;color:inherit;text-decoration:none;height:100%}
-.row b{display:block;font-size:17px;font-weight:600;line-height:1.3}
-.row p{color:var(--sub);font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row em{font-style:normal;font-weight:800;font-size:15px;white-space:nowrap}
-.miss{display:inline-block;font-size:13px;font-weight:600;border-radius:8px;padding:1px 8px;background:#fff0d6;color:#8a4b00;margin-top:3px}
-.prog{display:block;height:7px;border-radius:4px;background:var(--line);margin-top:7px;overflow:hidden}.prog span{display:block;height:100%;background:var(--blue);border-radius:4px}
-.ask{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 18px;border-radius:18px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;text-align:left;box-shadow:0 8px 18px #3563e94d}
-.ans{white-space:pre-line;font-size:17px;line-height:1.6}.ans b{display:block;color:var(--blue);font-weight:600;font-size:15px;margin-bottom:6px}
-.none{padding:22px 18px;color:var(--sub);background:var(--card);border-radius:20px;box-shadow:var(--sh);margin-top:16px;max-width:42em}
-.more{padding-top:22px}.more ul{background:var(--card);border-radius:20px;padding:6px 18px;box-shadow:var(--sh)}.more li+li{border-top:1px solid var(--line)}.more li{padding:4px 0}.more li a{display:inline-block;padding:9px 0}.more small{font-size:14px;color:var(--sub);margin-left:8px}
+#cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 8px}
+#cats a{text-decoration:none;text-align:center;font-size:13.500px;letter-spacing:-.05em;font-weight:600;line-height:1.25;margin-inline:-3px}
+#cats img{width:calc(100% - 10px);max-width:84px;margin:0 auto 7px}
+#cats small{display:block;font-weight:400;font-size:13px;color:var(--sub)}#cats .no{opacity:.35}
+/* 사진 카드 */
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding:2px var(--pad) 8px;scroll-padding-inline:var(--pad)}.strip::-webkit-scrollbar{display:none}
+.pc{flex:0 0 min(190px,46vw);scroll-snap-align:start;text-decoration:none}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;background:var(--soft)}
+.pc b{display:block;font:400 19px/1.3 var(--serif);letter-spacing:-.02em;margin-top:9px}.pc p{color:var(--sub);font-size:14px}
+/* 줄 */
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:28px}
+.row a{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;text-decoration:none;height:100%}
+.row b{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.row p{color:var(--sub);font-size:14px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row em{font-style:normal;font-size:14px;color:var(--sub);white-space:nowrap}
+.miss{display:inline-block;font-size:13px;color:var(--rust);margin-top:1px}
+.prog{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}.prog span{display:block;height:100%;background:var(--btn)}
+.ask{display:flex;width:100%;min-height:54px;align-items:center;justify-content:center;gap:9px;margin-top:14px;padding:10px 18px;border-radius:15px;background:var(--rust);color:#fff;font-weight:600;font-size:17px}
+.ans{white-space:pre-line;font-size:17px;line-height:1.65}.ans b{display:block;font:400 20px/1.3 var(--serif);margin-bottom:8px}
+.none{padding:22px 18px;color:var(--sub);background:var(--soft);border-radius:16px;margin-top:16px;max-width:42em}
+.more{padding-top:22px}.more li{padding:4px 0;border-bottom:1px solid var(--line)}.more li a{display:inline-block;padding:9px 0}.more small{font-size:14px;color:var(--sub);margin-left:8px}
 /* 날짜 */
-.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-.days button{height:72px;border-radius:18px;background:var(--card);box-shadow:0 3px 12px #3a5bb014;font-size:14px;color:var(--sub);line-height:1.25}.days b{display:block;color:var(--ink);font-size:20px;font-weight:800}
-.days [aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:0 10px 20px #3563e94d}.days [aria-pressed=true] b{color:#fff}
-.arr{display:flex;gap:4px}.arr button{width:44px;height:44px;display:grid;place-items:center;border-radius:14px}
-.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.slots a{display:grid;place-items:center;text-align:center;min-height:48px;padding:6px 8px;border-radius:15px;background:var(--card);box-shadow:0 3px 12px #3a5bb014;color:inherit;text-decoration:none;font-weight:600;line-height:1.25}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.days button{height:72px;border-radius:15px;border:1px solid var(--line);font-size:14px;color:var(--sub);line-height:1.3}.days b{display:block;color:var(--ink);font:400 23px/1.2 var(--serif)}
+.days [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}.days [aria-pressed=true] b{color:#fff}
+.arr{display:flex;gap:4px}.arr button{width:44px;height:44px;display:grid;place-items:center}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.slots a{display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 8px;border-radius:14px;border:1px solid var(--line);text-decoration:none;line-height:1.3}
 /* 셰프 */
-.stat{flex:0 0 min(200px,56vw);scroll-snap-align:start;position:relative;overflow:hidden;height:206px;border-radius:24px;padding:16px;color:#fff;text-decoration:none;box-shadow:0 12px 24px #3a5bb033}
-.stat b{display:block;font-size:19px;font-weight:600}.stat strong{display:block;font-size:34px;font-weight:800;line-height:1.1}.stat p{font-size:14px;line-height:1.35}
-.stat svg{position:absolute;right:-8px;bottom:-10px;width:104px;height:104px;filter:drop-shadow(0 8px 10px #0004)}.stat svg+svg{right:auto;left:14px;bottom:10px;width:54px;height:54px}
-.s0{background:linear-gradient(150deg,#5b83f7,#2c55d8)}.s1{background:linear-gradient(150deg,#e8702c,#c4480c)}.s2{background:linear-gradient(150deg,#8c6cf0,#5f3fd0)}.s3{background:linear-gradient(150deg,#1f9d8a,#0d6e60)}
+.stat{flex:0 0 min(210px,58vw);scroll-snap-align:start;position:relative;overflow:hidden;height:224px;border-radius:20px;border:1px solid var(--line);padding:16px;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end}
+.stat img{position:absolute;right:-34px;top:-34px;width:150px}
+.stat b{font:400 23px/1.3 var(--serif)}.stat p{font-size:14px;color:var(--sub)}
 /* 방송 영상 */
-.tv{margin-top:14px;max-width:720px}.tv iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:18px;background:#141b34;box-shadow:var(--sh)}.tv p{margin-top:6px;font-size:13px;color:var(--sub)}
+.tv{margin-top:18px;max-width:720px}.tv iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:18px;background:var(--btn)}.tv p{margin-top:6px;font-size:13px;color:var(--sub)}
 /* 안내 */
-.box{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:18px;margin-top:16px}
-.setup ol{counter-reset:n;margin-top:8px}.setup li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:12px;padding:7px 0;font-size:17px}
-.setup li::before{content:counter(n);width:28px;height:28px;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
-.about .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
-.about .in>div{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:18px}.about h2{font-size:18px;margin-bottom:6px}.about li{padding:3px 0}.about p,.about li{color:#3b4663}
-.group{background:var(--card);border-radius:22px;box-shadow:var(--sh);margin-top:14px;padding-inline:18px}
-.group>div,.group>a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:50px;padding-block:9px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
-.group>:last-child{border:0}.group dt{color:var(--sub);flex:none;font-weight:400}.group dd{text-align:right}
+.box{border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.setup ol{counter-reset:n;margin-top:8px}.setup li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:7px 0;font-size:17px}
+.setup li::before{content:counter(n);font:400 22px/1.2 var(--serif);color:var(--rust)}
+.about .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;margin-top:28px}
+.about h2{font-size:20px;margin-bottom:6px}.about li{padding:3px 0}.about p,.about li{color:#4a4642}
+.group{margin-top:14px}
+.group>div,.group>a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:50px;padding-block:9px;border-bottom:1px solid var(--line);text-decoration:none}
+.group dt{color:var(--sub);flex:none}.group dd{text-align:right}
 /* 레시피 */
 #one{padding-top:0}
-.scene{position:relative;height:calc(246px + env(safe-area-inset-top,0px));margin-inline:calc(-1*var(--pad));overflow:hidden;border-radius:0 0 28px 28px}
-.scene::before{content:"";position:absolute;left:50%;top:-20px;width:270px;height:270px;margin-left:-135px;border-radius:50%;background:#ffffff57}
-.scene>svg{position:absolute;left:50%;top:20px;width:172px;height:172px;margin-left:-86px;filter:drop-shadow(0 12px 14px #0003)}
+.scene{position:relative;height:calc(286px + env(safe-area-inset-top,0px));margin-inline:calc(-1*var(--pad));overflow:hidden}
+.scene .plate{position:absolute;right:-52px;top:-64px;width:min(340px,86vw)}
 .scene .sq{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:var(--pad)}.scene #fav{left:auto;right:var(--pad)}
-#fav[aria-pressed=true]{color:#e5342b}#fav[aria-pressed=true] .ic{fill:currentColor}
-.id{position:relative;margin-top:-52px;background:var(--card);border-radius:24px;box-shadow:0 10px 28px #3a5bb02e;padding:16px}
-.id .a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:13px;align-items:center}.id h1{font-size:23px}.id p{color:var(--sub);line-height:1.4}
-.nums{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px dashed #cfd8ee;margin-top:13px;padding-top:12px;text-align:center}
-.nums dd{font-weight:800;font-size:18px;line-height:1.25}.nums dt{font-size:13px;color:var(--sub)}.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.intro{font-size:17px;margin-top:16px;max-width:42em}
-.warn{background:#fff0d6;color:#7a4200;border-radius:16px;padding:11px 14px;margin-top:14px;max-width:44em}
-.cook h3{font-size:16px;font-weight:800;color:var(--blue);margin-top:14px}.cook .box{margin-top:2px;padding-block:8px}
-.ing li button{display:flex;width:100%;min-height:46px;padding:9px 0;gap:14px;justify-content:space-between;align-items:center;text-align:left;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
-.ing li:last-child button{border:0}.ing li b{font-weight:600;text-align:right;flex:0 1 auto;max-width:60%}
-.on>span,.on>b{text-decoration:line-through;color:var(--sub);font-weight:400}
-.unit,.lead{font-size:14px;color:var(--sub);padding:6px 2px}
-.jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding:2px var(--pad) 14px}.jump::-webkit-scrollbar{display:none}
-.jump button{flex:none;width:50px;height:50px;border-radius:16px;background:var(--card);box-shadow:0 3px 12px #3a5bb014;font-weight:800;font-size:17px;border:2px solid transparent}
-.jump .d{color:var(--sub);text-decoration:line-through;font-weight:400;background:#e9eefa;box-shadow:none}.jump .now{border-color:var(--blue);color:var(--blue);background:var(--soft)}
-.steps ol{display:grid;gap:10px}.steps li{background:var(--card);border-radius:20px;box-shadow:0 3px 12px #3a5bb014;padding:14px;border:2px solid transparent;scroll-margin-top:16px}
-.steps li.now{border-color:var(--blue)}
-.steps li button{display:grid;grid-template-columns:34px 1fr;gap:12px;width:100%;text-align:left;font-size:18px;font-weight:600;line-height:1.5}
-.steps em{font-style:normal;font-weight:800;width:34px;height:34px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:16px;line-height:1}
-.steps .now em{background:var(--blue);color:#fff}.steps strong{font-weight:600;color:var(--hot)}
-.steps .on em{background:#d9f2e4;color:var(--ok)}.steps .on span,.steps .on strong{color:var(--sub);text-decoration:none;font-weight:400}
-.steps .add{margin:4px 0 0 46px;color:#3b4663;font-size:16px;line-height:1.6}
-.steps figure{margin:12px 0 0}.steps img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--line)}.steps figcaption{color:var(--sub);font-size:13px;margin-top:6px;line-height:1.45}
-.tips{margin-top:12px;background:var(--soft);border-radius:18px;padding:14px 16px}.tips p+p{margin-top:8px}
-.see a{display:flex;min-height:50px;align-items:center;justify-content:space-between;margin-top:10px;padding:8px 18px;border-radius:16px;background:var(--soft);font-weight:600;text-decoration:none}
+#fav[aria-pressed=true] .ic{fill:currentColor}
+.id p{color:var(--sub);line-height:1.5}.id h1{font-size:35px;line-height:1.2;letter-spacing:-.03em}
+.intro{font-size:17px;line-height:1.6;margin-top:10px;max-width:42em;color:#4a4642}
+.warn{background:#fbf1ea;color:#7d3a1b;border-radius:14px;padding:11px 14px;margin-top:16px;max-width:44em}
+.cook h3{font-size:16px;font-weight:600;margin:18px 0 8px}
+.goods{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding:2px var(--pad) 10px}.goods::-webkit-scrollbar{display:none}
+.goods li{flex:0 0 88px}.goods button{position:relative;display:block;width:100%;text-align:left;line-height:1.35;font-size:15px}
+.goods img{width:88px;height:88px;object-fit:cover;border-radius:16px;margin-bottom:7px;background:var(--soft)}
+.goods button::after{content:"";position:absolute;right:0;top:0;width:28px;height:28px;border-radius:0 14px 0 10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171614' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat}
+.goods button.on::after{background:var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.500' stroke-linecap='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/16px no-repeat}
+.goods .on img{opacity:.45}.goods b{display:block;font-weight:400;font-size:14px;color:var(--sub)}
+.list li button{display:flex;width:100%;min-height:46px;padding:9px 0;gap:14px;justify-content:space-between;align-items:center;text-align:left;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
+.list li b{font-weight:400;color:var(--sub);text-align:right;flex:0 1 auto;max-width:60%}
+.on>span,.on>b{text-decoration:line-through;color:var(--sub)!important}
+.unit,.lead{font-size:14px;color:var(--sub);padding:6px 0}
+.steps li{border-top:1px solid var(--line);padding:16px 0;scroll-margin-top:16px}
+.steps li>button{display:grid;grid-template-columns:42px 1fr;gap:8px;width:100%;text-align:left;font-size:18px;line-height:1.55}
+.steps em{font:400 25px/1.15 var(--serif);color:var(--ink)}
+.steps strong,#cook strong{font-weight:inherit;color:var(--rust)}
+.steps .on em{color:#aaa49c}.steps .on span,.steps .on strong{color:var(--sub);text-decoration:none}
+.add{color:#4a4642;font-size:16px;line-height:1.65}.steps .add{margin:6px 0 0 50px}
+.steps figure{margin:12px 0 0 50px}figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--soft)}figcaption{color:var(--sub);font-size:13px;margin-top:6px;line-height:1.45}
+.tips{margin-top:12px;background:var(--soft);border-radius:16px;padding:14px 16px}.tips p+p{margin-top:8px}
+.see a{display:flex;min-height:52px;align-items:center;justify-content:space-between;margin-top:10px;padding:8px 16px;border-radius:14px;border:1px solid var(--line);text-decoration:none}
 /* 하단 */
-#tabs,#cookbar{position:fixed;left:50%;transform:translateX(-50%);z-index:4;background:#fff}
-#tabs{bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 32px),420px);height:66px;border-radius:33px;padding:7px;box-shadow:0 10px 30px #2a47913d;display:flex}
-#tabs a{flex:1 1 0;display:flex;justify-content:center;align-items:center;gap:7px;border-radius:26px;color:var(--sub);text-decoration:none;font-weight:600}#tabs span{display:none}
-#tabs [aria-current=page]{flex:0 0 108px;background:var(--blue);color:#fff;box-shadow:0 6px 14px #3563e94d}#tabs [aria-current=page] span{display:inline}
-#cookbar{bottom:0;width:100%;border-radius:26px 26px 0 0;box-shadow:0 -8px 26px #2a47912b;padding:12px var(--pad) calc(16px + env(safe-area-inset-bottom,0px))}
-#cookbar>div{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
-#cookbar p{font-size:14px;color:var(--sub);line-height:1.3}#cookbar p b{display:block;font-size:21px;font-weight:800;color:var(--ink)}
-#go{height:54px;flex:0 1 220px;border-radius:18px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;box-shadow:0 8px 18px #3563e94d}
+#tabs,#cookbar{position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:0 max(8px,calc(50% - 280px)) env(safe-area-inset-bottom,0px)}
+#tabs{display:flex}
+#tabs a{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;height:64px;color:var(--sub);text-decoration:none;font-size:13px}
+#tabs [aria-current=page]{color:var(--ink);font-weight:600}#tabs [aria-current=page] .ic{stroke-width:2.300}
+#cookbar{padding:12px max(var(--pad),calc(50% - 540px)) calc(14px + env(safe-area-inset-bottom,0px))}
+#cookbar>div{display:flex;align-items:center;gap:8px}
+#cookbar p{flex:1;font-size:14px;color:var(--sub);line-height:1.35;white-space:nowrap}#cookbar p b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+#cookbar button,.cta{height:54px;border-radius:15px;background:var(--btn);color:#fff;font-weight:600;font-size:17px;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:7px}
+#cookbar #askone{background:var(--rust);padding:0 15px}
+/* 조리 화면 */
+#cook{position:fixed;inset:0;z-index:9;background:#fff;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#cook>.plate{position:absolute;right:-60px;top:-50px;width:min(340px,86vw);opacity:.13}
+#cook .top{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding:14px var(--pad)}#cook .top p{font-size:15px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cook .mid{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px var(--pad) 26px}
+#cook .in{position:relative;max-width:640px;margin:auto;padding-left:22px}
+#cook .dash{position:absolute;left:0;top:6px;display:grid;gap:7px}#cook .dash i{width:4px;height:22px;border-radius:2px;background:#d8d3cc}#cook .dash .d{background:#8b857d}#cook .dash .n{background:var(--ink)}
+#cook .in>small{font-size:16px;color:var(--sub)}
+#cook .say{font:400 29px/1.5 var(--serif);letter-spacing:-.02em;margin-top:6px}
+#cook .add{margin-top:16px;font-size:17px}#cook h3{font-size:16px;font-weight:400;color:var(--sub);margin:24px 0 8px}#cook figure{margin:20px 0 0}
+#cook .use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#cook .use li{display:flex;align-items:center;gap:10px;line-height:1.35;border:1px solid var(--line);border-radius:15px;padding:7px 10px 7px 7px;min-height:52px;background:#fff}#cook .use img{width:46px;height:46px;border-radius:11px;object-fit:cover}#cook .use span:first-child{padding-left:8px}#cook .use b{display:block;font-weight:400;color:var(--sub);font-size:15px}
+#cook .bot{position:relative;display:flex;gap:8px;padding:12px max(var(--pad),calc(50% - 320px)) calc(16px + env(safe-area-inset-bottom,0px));background:#fff}
+#cook .bot button{height:58px}#next{flex:1}#prev{border:1px solid var(--line);background:#fff;color:var(--ink)}
 @media(max-width:440px){.who{gap:5px}.who button{flex:1 1 auto;padding:0 4px;font-size:15px}}
-@media(max-width:360px){.chips{gap:5px}.chips button{padding:0 10px}.who button{padding:0 2px}#cats{gap:8px 5px}#cats a{font-size:13px}h1{font-size:20px;letter-spacing:-.04em}#hero .b{display:none}}
-@media(max-height:740px){#hero .b{display:none}}
-@media(min-width:820px){#cats{grid-template-columns:repeat(10,minmax(0,1fr))}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}.search{max-width:560px}.cook{display:grid;grid-template-columns:5fr 8fr;gap:28px;align-items:start}.scene{margin-inline:0}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:auto}}
+@media(max-width:360px){.chips{gap:5px}.chips button{padding:0 10px}.who button{padding:0 2px}#cats{gap:12px 5px}#cats a{font-size:13px}h1{font-size:27px}#cook .say{font-size:25px}#cookbar p{font-size:13px}#cookbar button{padding:0 13px;font-size:16px}}
+@media(min-width:820px){.scene .plate{right:24px;top:-60px}.hero .plate{right:24px}#cats{grid-template-columns:repeat(10,minmax(0,1fr))}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}.search{max-width:560px}.cook{display:grid;grid-template-columns:5fr 8fr;gap:40px;align-items:start}.goods{flex-wrap:wrap;overflow:visible}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="wh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d5dbe8"/></linearGradient>
-<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd98a"/><stop offset="1" stop-color="#d98a2b"/></linearGradient>
-<linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7d62"/><stop offset="1" stop-color="#b92a22"/></linearGradient>
-<linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5a4a52"/><stop offset="1" stop-color="#261d24"/></linearGradient>
-<linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4f2ff"/><stop offset="1" stop-color="#6d9fdd"/></linearGradient></defs>
-<symbol id="i0" viewBox="0 0 64 64"><path d="M9 31C9 17 23 9 37 11c12 2 20 11 18 22-2 9-10 9-16 13-7 5-14 9-21 5C11 47 9 39 9 31z" fill="#8e1f1e"/><path d="M9 28C9 14 23 6 37 8c12 2 20 11 18 22-2 9-10 9-16 13-7 5-14 9-21 5C11 44 9 36 9 28z" fill="#ffe9da"/><path d="M14 28c0-10 11-16 22-15 9 1 15 8 14 15-1 6-8 7-14 11-6 4-11 7-16 4-4-3-6-9-6-15z" fill="url(#rd)"/><circle cx="25" cy="24" r="5.500" fill="#ffe9da"/><circle cx="25" cy="24" r="2.500" fill="#e8b9a2"/><path d="M35 20c4 0 7 2 8 5M31 34c4-1 7-3 10-5" stroke="#ffc9b5" stroke-width="2.200" stroke-linecap="round" fill="none"/></symbol>
-<symbol id="i1" viewBox="0 0 64 64"><path d="m36 38 12 11" stroke="url(#wh)" stroke-width="7" stroke-linecap="round"/><path d="m42 43 7 7" stroke="#fff" stroke-width="7"/><circle cx="54" cy="49" r="5" fill="#fff"/><circle cx="49" cy="54" r="5" fill="#e6eaf2"/><path d="M11 14c8-9 24-8 31 3 5 8 3 18-3 23-5 4-13 4-20 0C8 34 4 22 11 14z" fill="url(#gd)"/><path d="M39 40c-5 4-13 4-20 0-6-3-9-9-10-15 6 9 18 13 34 6-1 4-2 7-4 9z" fill="#a85a17" opacity=".55"/><path d="M15 18c4-4 9-5 14-4" stroke="#fff3cf" stroke-width="3.500" stroke-linecap="round" fill="none"/></symbol>
-<symbol id="i2" viewBox="0 0 64 64"><path d="M23 15c-4-4 3-6 0-11M33 15c-4-4 3-6 0-11M43 15c-4-4 3-6 0-11" stroke="#fff" stroke-width="2.600" stroke-linecap="round" fill="none" opacity=".8"/><rect x="3" y="28" width="58" height="8" rx="4" fill="#3a2d34"/><path d="M8 27h48c0 18-8 29-24 29S8 45 8 27z" fill="url(#dk)"/><ellipse cx="32" cy="27" rx="24" ry="8.500" fill="#77656e"/><ellipse cx="32" cy="27" rx="20.500" ry="6.500" fill="url(#rd)"/><path d="m20 25 8-2 5 3-8 2.500z" fill="#fff"/><path d="m35 28 7-2 5 2-7 2.500z" fill="#fff3e2"/><circle cx="38" cy="23.500" r="1.800" fill="#7ed063"/><circle cx="30" cy="30.500" r="1.800" fill="#7ed063"/><circle cx="17.500" cy="28" r="1.600" fill="#7ed063"/></symbol>
-<symbol id="i3" viewBox="0 0 64 64"><path d="M44 32 60 19c-2 9-2 17 0 26z" fill="#5a8dcf"/><path d="M27 17c5-7 13-7 17-5-2 3-3 6-3 9z" fill="#5a8dcf"/><path d="M4 33c8-14 28-22 46-1-18 21-38 15-46 1z" fill="url(#bl)"/><path d="M4 33c14 6 30 6 46-1-18 21-38 15-46 1z" fill="#fff" opacity=".55"/><path d="M20 21c5 7 5 16 0 24" stroke="#3f74ba" stroke-width="2.200" fill="none"/><circle cx="13.500" cy="30" r="3" fill="#17263d"/><circle cx="12.600" cy="29" r="1" fill="#fff"/><path d="M28 27q3 4 0 8M35 27q3 4 0 8M42 29q2 3 0 6" stroke="#3f74ba" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
-<symbol id="i4" viewBox="0 0 64 64"><ellipse cx="32" cy="39" rx="29" ry="16" fill="#b9c2d3"/><ellipse cx="32" cy="36" rx="29" ry="16" fill="url(#wh)"/><path d="M10 34c0-8 9-13 22-13s22 5 22 12-9 13-22 13-22-5-22-12z" fill="#b46a1c"/><path d="M10 31c0-8 9-13 22-13s22 5 22 12-9 13-22 13-22-5-22-12z" fill="url(#gd)"/><path d="m18 27 11 4M27 22l-3 5M35 23l9 3M31 36l12-3M20 35l6 2M45 31l-5-2" stroke="#4d9a34" stroke-width="3" stroke-linecap="round"/><path d="m33 28 4 1M27 33l1 2M41 36l3-1" stroke="#e2452e" stroke-width="3" stroke-linecap="round"/></symbol>
-<symbol id="i5" viewBox="0 0 64 64"><path d="M7 57 57 7" stroke="#f0cf9a" stroke-width="3.500" stroke-linecap="round"/><g transform="rotate(-45 32 32)"><rect x="7" y="22" width="13" height="20" rx="6" fill="url(#wh)"/><rect x="21.500" y="20" width="13" height="24" rx="6" fill="url(#wh)"/><rect x="36" y="22" width="13" height="20" rx="6" fill="url(#wh)"/><path d="M7 30v-2a6 6 0 0 1 12 0h2.500v-2a6 6 0 0 1 13 0v2H36a6 6 0 0 1 13 0v5c-3 5-5 1-7 3s-4-2-6-2-3 5-6 4-5-4-8-3-4 4-7 2-5 0-8-5z" fill="url(#rd)"/></g><circle cx="24" cy="31" r="1.500" fill="#fff3cf"/><circle cx="34" cy="25" r="1.500" fill="#fff3cf"/><circle cx="41" cy="19" r="1.500" fill="#fff3cf"/></symbol>
-<symbol id="i6" viewBox="0 0 64 64"><path d="M30 25 55 3M36 27 60 8" stroke="#8a4b2a" stroke-width="3" stroke-linecap="round"/><path d="M6 31h52c0 16-9 26-26 26S6 47 6 31z" fill="url(#wh)"/><path d="M8 38c1 4 3 8 5 10h38c2-2 4-6 5-10z" fill="#e2503f"/><ellipse cx="32" cy="30" rx="26" ry="9" fill="#eef2f8"/><ellipse cx="32" cy="30" rx="22" ry="6.800" fill="#c9752c"/><path d="M13 30c3-6 9-4 12 0s8 5 12 0 10-5 14 0M16 33c4-5 8-3 11 0s8 3 11-1 7-3 10 0M18 27c4-3 8-2 11 1s8 2 11-1" stroke="#ffe09a" stroke-width="2.800" stroke-linecap="round" fill="none"/><ellipse cx="41" cy="28" rx="6" ry="4" fill="#fff"/><circle cx="41" cy="28" r="2.300" fill="#ffb01f"/></symbol>
-<symbol id="i7" viewBox="0 0 64 64"><path d="M10 32c-1-7 4-9 8-10 1-7 9-10 14-9 6-1 12 3 13 9 5 1 10 4 9 10z" fill="url(#wh)"/><path d="M20 25l3-1M29 19l3 1M38 24l3 1M27 28l3-1M45 28l2-1" stroke="#b4bccd" stroke-width="2" stroke-linecap="round"/><path d="M5 31h54c0 14-8 23-18 25v3H23v-3C13 54 5 45 5 31z" fill="#39408f"/><path d="M5 31h54c0 14-8 23-18 25H23C13 54 5 45 5 31z" fill="#6f79dc"/><path d="M5 31h54l-1 6H6z" fill="#a9b1ff"/><circle cx="33" cy="17" r="3" fill="#e2452e"/></symbol>
-<symbol id="i8" viewBox="0 0 64 64"><path d="M12 28C3 25 6 10 20 10h26c14 0 17 15 8 18v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#9a5320"/><path d="M11 26C3 23 6 9 19 9h23c13 0 16 14 8 17v23a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4z" fill="#d18b45"/><path d="M15 24c-7-2-5-11 4-11h23c9 0 11 9 4 11v23a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z" fill="#ffe7b8"/><path d="M22 27h17v13H22z" fill="#ffc42e"/><path d="M22 27h17l-3 4H25z" fill="#fff0b0"/></symbol>
-<symbol id="i9" viewBox="0 0 64 64"><path d="M26 5h12v10H26z" fill="#ffc42e"/><path d="M25 14h14v6c0 5 9 6 9 15v19a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V35c0-9 9-10 9-15z" fill="url(#rd)"/><path d="M16 36h32v14H16z" fill="#fff6e4"/><path d="M32 38c4 4 5 6 5 8a5 5 0 0 1-10 0c0-2 1-4 5-8z" fill="#c9372c"/><path d="M21 33c1-4 5-6 7-9" stroke="#ffc3b1" stroke-width="2.600" stroke-linecap="round" fill="none"/></symbol>
-<symbol id="egg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#3a3a3f"/><path d="M18 17c9-9 18-3 25-3 11 0 12 11 9 18-2 8 0 13-7 17-7 3-11-1-18 2-9 2-16-3-15-12 0-8-1-14 6-22z" fill="#fff"/><circle cx="32" cy="31" r="10.500" fill="#ffb01f"/><circle cx="31" cy="30" r="9" fill="#ffc83d"/><path d="M26 27c1-2 3-4 6-4" stroke="#fff3cd" stroke-width="2.500" stroke-linecap="round" fill="none"/></symbol>
-</svg>
 <main id="home">
-<header class="hd"><a class="av" href="#info" aria-label="안내 보기"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#egg"/></svg></a><div><p id="total">레시피를 불러오는 중</p><h1>오늘 뭐 해 먹을까요?</h1></div><a class="sq" href="#favs" aria-label="찜 보기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z"/></svg></a></header>
+<header class="hd"><div><p id="total">레시피를 불러오는 중</p><h1>오늘 뭐 해 먹을까요?</h1></div></header>
 <div class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="메뉴, 재료, 문장으로 찾기" aria-label="메뉴, 재료, 셰프, 문장으로 찾기" autocomplete="off" enterkeyhint="search"><button type="button" id="filter" aria-label="조건 고르기" aria-expanded="false" aria-controls="panel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v5M6 13v7M12 4v9M12 17v3M18 4v3M18 11v9M3.500 11h5M9.500 15h5M15.500 9h5"/></svg></button></div>
 <div id="panel" hidden><b>조건</b><div class="chips" id="conds"></div></div>
 <div class="chips who" role="group" aria-label="셰프"></div>
-<div id="browse"><div id="hero"></div>
-<div class="h"><h2>종류</h2><a href="#cat-all">모두 보기</a></div><nav id="cats" aria-label="종류"></nav>
+<div id="browse"><div class="h" style="margin-top:12px"><h2>종류</h2><a href="#cat-all">모두 보기</a></div><nav id="cats" aria-label="종류"></nav>
+<div id="hero"></div>
 <div id="rec"></div></div>
 <div id="found" role="status"><p class="none">메뉴를 불러오는 중입니다.</p></div>
 </main>
-<main id="cat" hidden><header class="hd"><a class="sq" href="#menu" aria-label="메뉴로 돌아가기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a><div><p id="catsub"></p><h1 id="catname"></h1></div></header><div class="chips who" role="group" aria-label="셰프"></div><div id="catlist" style="margin-top:14px"></div></main>
-<main id="today" hidden><header class="hd"><a class="av" href="#info" aria-label="안내 보기"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#egg"/></svg></a><div><p>날짜마다 바뀌는 추천</p><h1>오늘의 식탁</h1></div><a class="sq" href="#favs" aria-label="찜 보기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z"/></svg></a></header><div class="h"><h2 id="month"></h2><div class="arr"><button type="button" data-mv="-5" aria-label="이전 날짜"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-mv="5" aria-label="다음 날짜"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div><div class="days" id="days" role="group" aria-label="날짜"></div><div id="plan"></div></main>
-<main id="chefs" hidden><header class="hd"><a class="av" href="#info" aria-label="안내 보기"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#egg"/></svg></a><div><p>누구의 레시피로 할까요?</p><h1>셰프</h1></div><a class="sq" href="#favs" aria-label="찜 보기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z"/></svg></a></header><div id="cheflist"></div></main>
-<main id="favs" hidden><header class="hd"><a class="av" href="#info" aria-label="안내 보기"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#egg"/></svg></a><div><p id="favn">모아 둔 메뉴</p><h1>찜</h1></div><a class="sq" href="#favs" aria-label="찜 보기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z"/></svg></a></header><div id="favlist"></div></main>
-<main id="info" hidden><header class="hd"><a class="av" href="#info" aria-label="안내 보기"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#egg"/></svg></a><div><p>편스토랑 레시피북</p><h1>안내</h1></div><a class="sq" href="#favs" aria-label="찜 보기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z"/></svg></a></header>
+<main id="cat" hidden><header class="hd" style="justify-content:flex-start"><a class="sq" href="#menu" aria-label="메뉴로 돌아가기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a><div><p id="catsub"></p><h1 id="catname"></h1></div></header><div class="chips who" role="group" aria-label="셰프"></div><div id="catlist" style="margin-top:14px"></div></main>
+<main id="today" hidden><header class="hd"><div><p>날짜마다 바뀌는 추천</p><h1>오늘의 식탁</h1></div></header><div class="h"><h2 id="month"></h2><div class="arr"><button type="button" data-mv="-5" aria-label="이전 날짜"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-mv="5" aria-label="다음 날짜"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div><div class="days" id="days" role="group" aria-label="날짜"></div><div id="plan"></div></main>
+<main id="chefs" hidden><header class="hd"><div><p>누구의 레시피로 할까요?</p><h1>셰프</h1></div></header><div id="cheflist"></div></main>
+<main id="favs" hidden><header class="hd"><div><p id="favn">모아 둔 메뉴</p><h1>찜</h1></div></header><div id="favlist"></div></main>
+<main id="info" hidden><header class="hd"><div><p>편스토랑 레시피북</p><h1>안내</h1></div></header>
 <section class="box setup"><h2>아이폰 홈 화면에 앱으로 추가하기</h2><ol>
 <li><span>이 페이지의 링크를 Safari에서 엽니다. 로그인은 필요 없습니다.</span></li>
 <li><span>Safari의 공유 버튼을 누르고 홈 화면에 추가를 고릅니다.</span></li>
@@ -203,7 +178,7 @@ h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 <div><h2>이연복 레시피의 근거</h2><ul><li>공식 레시피: 유튜브 이연복의 복주머니와 알토란이 영상 설명란에 올린 재료와 순서</li><li>방송 레시피 정리 글: 현지에서 먹힐까 중국편 메뉴를 정리한 글</li><li>재현 레시피: 냉장고를 부탁해, 오늘 뭐 먹지 등을 보고 시청자가 만든 글이라 방송 분량과 다를 수 있음</li><li>영상 설명의 끝부분을 읽지 못한 메뉴가 있음. 담기 같은 짧은 마무리는 앞 내용에 맞춰 적었고, 중요한 순서나 분량이 빠지면 일부 미확인으로 표시</li></ul></div>
 <div><h2>차승원 레시피의 근거</h2><p>방송 화면이 아니라 방송을 정리한 기사입니다. 분량이 비어 있으면 기사에 수치가 없는 경우입니다.</p></div>
 <div><h2>김수미 레시피의 근거</h2><ul><li>방송 정리 기사: 수미네 반찬 방송 내용을 정리한 기사. 기사에 수치가 없으면 분량을 비워 두었음</li><li>공식 레시피: 수미네 반찬과 익스큐수미 프로그램 계정이 만개의레시피에 올린 글</li><li>재현 레시피: 시청자가 만든 글이라 방송 분량과 다를 수 있음</li><li>수미네 반찬에서 다른 셰프나 출연자가 만든 메뉴는 뺐음</li><li>방송 영상: tvN 계열 공식 유튜브 채널의 영상이며, 저장하거나 캡처하지 않고 유튜브에서 바로 재생함</li></ul></div>
-<div><h2>출처</h2><p><a href="https://www.youtube.com/playlist?list=PLg2BLEVqgZxV3fGRjFyLxN87pv8Kku9nl">KBS 어남선생 재생목록</a>, <a href="https://www.youtube.com/channel/UCaAka9CN4naD3FzHX6AvpqA">이연복의 복주머니</a>, <a href="https://m.10000recipe.com">만개의레시피</a>, <a href="https://www.chefclip.kr">셰프클립</a>, 메뉴별 기사. 영상을 모두 조회하지는 못해 빠진 메뉴가 더 있을 수 있습니다.</p></div>
+<div><h2>출처</h2><p><a href="https://unsplash.com">Unsplash</a>(음식, 재료, 조리 동작 참고 사진), <a href="https://www.youtube.com/playlist?list=PLg2BLEVqgZxV3fGRjFyLxN87pv8Kku9nl">KBS 어남선생 재생목록</a>, <a href="https://www.youtube.com/channel/UCaAka9CN4naD3FzHX6AvpqA">이연복의 복주머니</a>, <a href="https://m.10000recipe.com">만개의레시피</a>, <a href="https://www.chefclip.kr">셰프클립</a>, 메뉴별 기사. 영상을 모두 조회하지는 못해 빠진 메뉴가 더 있을 수 있습니다.</p></div>
 </div></section>
 </main>
 <main id="one" hidden></main>
@@ -213,7 +188,8 @@ h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 <a href="#chefs" aria-label="셰프"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14.500A4.500 4.500 0 0 1 6.500 6 5.500 5.500 0 0 1 17.500 6a4.500 4.500 0 0 1-.5 8.500zM7 14v6h10v-6"/></svg><span>셰프</span></a>
 <a href="#favs" aria-label="찜"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z"/></svg><span>찜</span></a>
 <a href="#info" aria-label="안내"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.1"/></svg><span>안내</span></a></nav>
-<div id="cookbar" hidden><div><p role="status">진행<b id="step"></b></p><button type="button" id="go"></button></div></div>
+<div id="cookbar" hidden><div><p role="status">진행<b id="step"></b></p><button type="button" id="askone" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M10 3c.8 5 2.200 6.500 7 7.500-4.800 1-6.200 2.500-7 7.500-.8-5-2.200-6.500-7-7.500 4.800-1 6.200-2.500 7-7.500z"/></svg>질문</button><button type="button" id="go"></button></div></div>
+<div id="cook" role="dialog" aria-modal="true" aria-label="조리 화면" hidden></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
@@ -227,23 +203,29 @@ const tv=v=>v&&LIVE&&navigator.onLine&&/^[\w-]{11}$/.test(v.id)?`<div class="tv"
 const SEASON=/^(소금|굵은소금|맛소금|꽃소금|천일염|설탕|간장|진간장|양조간장|국간장|맛간장|식초|참기름|들기름|식용유|물|찬물|통깨|깨|깨소금|후추|통후추|후춧가루|올리고당|치킨스톡|다진 마늘|다진 생강|생강|마늘|통마늘|고춧가루|고추장|된장|쌈장|참치액|참치액젓|멸치액젓|까나리액젓|새우젓|굴소스|케첩|물엿|미림|맛술|MSG|미원|파슬리|.*꼬치|.*냄비|.*식용유)$/;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let R=[],U=[],by={},DET={},PH={p:{},use:{}},fav=load('rb-fav',[]),done=load('rb-done',{}),chef='',last='menu',full=false,short=false,day=0,from=0,started=false;
+let R=[],U=[],by={},DET={},PH={p:{},use:{}},fav=load('rb-fav',[]),done=load('rb-done',{}),chef='',last='menu',full=false,short=false,day=0,from=0,at=0;
 const pos={};
 const norm=s=>s.toLowerCase().replace(/계란/g,'달걀').replace(/\s/g,'');
 const names=r=>r.groups.flatMap(g=>g[1].map(i=>i[0].replace(/\(.*/,'').trim()));
 const main=r=>{const a=names(r),m=a.filter(n=>!SEASON.test(n));return[...new Set(m.length?m:a)].slice(0,4)};
 const fits=r=>(!full||!r.miss)&&(!short||r.steps.length<7);
 const pass=r=>(!chef||r.chef==chef)&&fits(r);
-const I=c=>CATS.indexOf(c),art=c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i${I(c)}"/></svg>`;
-const tile=c=>`<span class="tile t${I(c)}">${art(c)}</span>`;
+const I=c=>CATS.indexOf(c);
+/* 음식과 재료 사진: photos.json의 규칙으로 메뉴 이름과 재료 이름에 맞는 참고 사진을 고른다 */
+const safe=u=>/^photos\/[\w.-]+$/.test(u||'')?u:'';
+const dishKey=r=>{const c=PH.dishCat||{},n=r.name.replace(/\(.*/,'').trim();for(const[k,x,only,not]of PH.dishRule||[])if(new RegExp(x).test(n)&&!(only&&!only.includes(r.cat))&&!(not&&not.includes(r.cat)))return k;return c[r.cat]};
+const pic=(k,small,cls)=>{const p=PH.dish?.[k],u=safe(p&&(small?p.s:p.src));return u?`<img class="${cls}" src="${u}" alt="" ${small?'loading="lazy" width="240" height="240"':'width="1000" height="1000"'}>`:`<span class="${cls}"></span>`};
+const ING=n=>{n=n.replace(/\(.*/,'').trim();if(!n||new RegExp(PH.ingNot||'^$').test(n))return'';for(const[k,x]of PH.ingRule||[])if(new RegExp(x).test(n))return safe(PH.ing?.[k]?.src);return''};
+const ingImg=u=>`<img src="${u}" alt="" loading="lazy" width="300" height="300">`;
+const STAR='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M10 3c.8 5 2.200 6.500 7 7.500-4.800 1-6.200 2.500-7 7.500-.8-5-2.200-6.500-7-7.500 4.800-1 6.200-2.500 7-7.500zM18.500 14c.4 2.200 1.100 2.900 3.500 3.500-2.400.6-3.100 1.300-3.500 3.500-.4-2.200-1.100-2.900-3.500-3.500 2.400-.6 3.100-1.300 3.500-3.500z"/></svg>';
 const CH=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>`;
 const head=(t,h,w='모두 보기')=>`<div class="h"><h2>${t}</h2>${h?`<a href="${h}">${w}</a>`:''}</div>`;
-const row=(r,prog)=>`<li class="row"><a href="#${E(r.id)}">${tile(r.cat)}<div><b>${E(r.name)}</b><p>${E(r.chef)}, ${E(r.main.join(', '))}</p>${r.miss?`<span class="miss">${E(/분량|비율/.test(r.miss)&&r.miss.length<11?r.miss:'일부 미확인')}</span>`:''}${prog||''}</div><em>${r.steps.length}단계</em></a></li>`;
+const row=(r,prog)=>`<li class="row"><a href="#${E(r.id)}">${pic(dishKey(r),1,'tile')}<div><b>${E(r.name)}</b><p>${E(r.chef)}, ${E(r.main.join(', '))}</p>${r.miss?`<span class="miss">${E(/분량|비율/.test(r.miss)&&r.miss.length<11?r.miss:'일부 미확인')}</span>`:''}${prog||''}</div><em>${r.steps.length}단계</em></a></li>`;
 const rows=L=>`<ul class="rows">${L.map(r=>row(r)).join('')}</ul>`;
-const card=r=>`<a class="pc" href="#${E(r.id)}"><span class="pic p${I(r.cat)}">${art(r.cat)}${r.miss?'':'<span class="ok">조리법 확인</span>'}</span><div class="x"><div class="n"><b>${E(r.name)}</b><span>${r.steps.length}단계</span></div><p>${E(r.chef)}, ${E(r.cat)}</p><div class="tg">${r.main.slice(0,3).map(n=>`<span>${E(n)}</span>`).join('')}</div></div></a>`;
+const card=r=>`<a class="pc" href="#${E(r.id)}">${pic(dishKey(r),0,'')}<b>${E(r.name)}</b><p>${E(r.chef)}, ${r.steps.length}단계</p></a>`;
 const strip=L=>`<div class="strip">${L.map(card).join('')}</div>`;
-const S=(d)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const hero=(r,eye)=>`<a class="hero" href="#${E(r.id)}"><div class="a">${tile(r.cat)}<div><small>${eye}</small><b>${E(r.name)}</b><small>${E(r.chef)}, ${E(r.cat)}</small></div><span class="sq">${CH}</span></div><div class="b"><span>${S('<path d="M5 9h14l-1.500 11h-11zM8.500 9 12 3l3.500 6"/>')}재료 ${names(r).length}가지</span><span>${S('<path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/>')}${r.steps.length}단계</span><span>${S('<path d="m5 12 5 5 9-10"/>')}조리법 확인</span></div></a>`;
+const figs=L=>`<dl class="nums">${L.filter(x=>x[1]).map(([t,v])=>`<div><dt>${t}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>`;
+const hero=(r,eye)=>`<a class="hero" href="#${E(r.id)}">${pic(dishKey(r),0,'plate')}<div><small>${eye}</small><b>${E(r.name)}</b>${figs([['셰프',r.chef],['재료',names(r).length+'가지'],['순서',r.steps.length+'단계']])}</div></a>`;
 const groups=L=>CATS.map(c=>{const g=L.filter(r=>r.cat==c);return g.length?head(c+' '+g.length)+rows(g):''}).join('');
 const missing=P=>P.length?`<section class="more">${head('조리법 미확인 메뉴 '+P.length)}<ul>${P.map(r=>`<li><a href="${url(r.links[0][1])}" target="_blank" rel="noopener">${E(r.name)}</a><small>${E(r.note?r.chef+', '+r.note:r.links[0][0])}</small></li>`).join('')}</ul></section>`:'';
 function chips(){
@@ -330,12 +312,12 @@ function home(){
   if(w.length){
     const L=A.filter(r=>w.every(x=>r.key.includes(x))),P=full||short?[]:U.filter(r=>(!chef||r.chef==chef)&&w.every(x=>norm(r.name).includes(x)));
     const q=$('#q').value.trim(),mine=AI&&ans?.q==q,G=L.length||P.length?null:guess(q);
-    const top=!AI?'':mine?reply()+(ans.fail?'<button type="button" class="ask">다시 물어보기</button>':''):`<button type="button" class="ask"><span>AI에게 물어보기</span>${CH}</button>`;
+    const top=!AI?'':mine?reply()+(ans.fail?'<button type="button" class="ask">다시 물어보기</button>':''):`<button type="button" class="ask">${STAR}AI에게 물어보기</button>`;
     if(mine&&(ans.busy||ans.ids.length&&!L.length)){$('#found').innerHTML=top;return}
     $('#found').innerHTML=top+((groups(L)+missing(P))||(G?.L.length?head('문장에서 찾은 메뉴 '+G.L.length)+`<p class="lead">찾은 조건: ${E(G.say)}${G.part?'. 모두 맞는 메뉴가 없어 일부만 맞는 메뉴입니다.':''}</p>`+rows(G.L):mine?'':'<p class="none">조건에 맞는 레시피가 없습니다. 검색어를 줄이거나 셰프를 전체로 바꿔 보세요.</p>'));return}
   const p=picks(pass);
   $('#hero').innerHTML=p[0]?hero(p[0],'오늘의 메뉴'):'';
-  $('#cats').innerHTML=CATS.map((c,i)=>{const n=A.filter(r=>r.cat==c).length;return`<a class="${n?'':'no'}" href="#cat-${i}"><span class="t${i}">${art(c)}</span>${c}<small>${n}개</small></a>`}).join('');
+  $('#cats').innerHTML=CATS.map((c,i)=>{const n=A.filter(r=>r.cat==c).length;return`<a class="${n?'':'no'}" href="#cat-${i}">${pic(PH.dishCat?.[c],1,'plate')}${c}<small>${n}개</small></a>`}).join('');
   const e=easy(A).filter(r=>!p.includes(r)).slice(0,5);
   $('#rec').innerHTML=(p[1]?head('오늘의 추천','#today','날짜별 보기')+strip(p.slice(1)):'')+(e.length?head('순서가 짧은 메뉴')+rows(e):'');
 }
@@ -352,7 +334,7 @@ function today(){
   $('#plan').innerHTML=(p[0]?hero(p[0],day?f(d,{month:'long',day:'numeric'})+'의 메뉴':'오늘의 메뉴'):'')+head('함께 추천하는 메뉴')+rows(p.slice(1,5))+head('이름부터 15분 이내')+`<div class="slots">${q.map(r=>`<a href="#${E(r.id)}">${E(r.name)}</a>`).join('')}</div>`;
 }
 function chefs(){
-  $('#cheflist').innerHTML=`<div class="strip" style="margin-top:14px">${CHEFS.map((c,i)=>{const A=R.filter(r=>r.chef==c),top=CATS.map(k=>[A.filter(r=>r.cat==k).length,k]).sort((a,b)=>b[0]-a[0]);return`<a class="stat s${i}" href="#cat-all" data-go="${c}"><b>${c}</b><strong>${A.length}종</strong><p>${NOTE[c]}</p>${art(top[i==1?1:0][1])}${art(top[2][1])}</a>`}).join('')}</div>`+CHEFS.map(c=>{const P=picks(r=>r.chef==c),L=P.length?P:R.filter(r=>r.chef==c);return`<div class="h"><h2>${c} 메뉴</h2><a href="#cat-all" data-go="${c}">모두 보기</a></div>${rows(L.slice(0,4))}`}).join('');
+  $('#cheflist').innerHTML=`<div class="strip" style="margin-top:14px">${CHEFS.map((c,i)=>{const A=R.filter(r=>r.chef==c);return`<a class="stat" href="#cat-all" data-go="${c}">${pic(PH.dishCat?.[CATS[[4,6,2,3][i%4]]],1,'plate')}<b>${c}</b><p>${NOTE[c]}</p><p>${A.length}종</p></a>`}).join('')}</div>`+CHEFS.map(c=>{const P=picks(r=>r.chef==c),L=P.length?P:R.filter(r=>r.chef==c);return`<div class="h"><h2>${c} 메뉴</h2><a href="#cat-all" data-go="${c}">모두 보기</a></div>${rows(L.slice(0,4))}`}).join('');
 }
 const count=r=>(done[r.id]||[]).filter(k=>k[0]=='s'&&k.slice(1)<r.steps.length).length;
 function favs(){
@@ -367,16 +349,17 @@ function one(r){
   const det=Array.isArray(DET[r.id])?DET[r.id]:[],use=PH.use?.[r.id]||{};
   const extra=i=>{const p=PH.p?.[use[i]],ok=p&&/^photos\/[\w.-]+$/.test(p.src);return(det[i]?`<p class="add">${E(det[i])}</p>`:'')+(ok?`<figure><img src="${E(p.src)}" alt="${E(p.cap)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${E(p.cap)}. 방송 화면이 아닌 조리 동작 참고 사진. 사진: <a href="${url(p.url)}" target="_blank" rel="noopener">${E(p.by)}</a>, ${E(p.lic)}</figcaption></figure>`:'')};
   const like=R.filter(x=>x.cat==r.cat&&x.id!=r.id),at=R.indexOf(r)%Math.max(1,like.length),near=like.map((_,i)=>like[(i+at)%like.length]).slice(0,8);
-  const nums=[['재료',names(r).length+'가지'],['순서',r.steps.length+'단계'],['분량',r.serves&&r.serves.length<9?r.serves:''],['방송',yr?yr[0]+'년':'']].filter(x=>x[1]);
-  $('#one').innerHTML=`<div class="scene p${I(r.cat)}">${art(r.cat)}<a class="sq" href="#${last}" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a><button type="button" class="sq" id="fav" aria-pressed="${f}" aria-label="찜"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z"/></svg></button></div>
-<header class="id"><div class="a">${tile(r.cat)}<div><h1>${E(r.name)}</h1>${r.aka?`<p>${E(r.aka)}</p>`:''}<p>${E(r.chef)}, ${E(r.cat)}</p></div></div><dl class="nums">${nums.map(([t,v])=>`<div><dt>${t}</dt><dd>${E(v)}</dd></div>`).join('')}</dl></header>
-${r.intro?`<p class="intro">${E(r.intro)}</p>`:''}${r.miss?`<p class="warn">${E(r.miss)}: ${r.links.some(l=>/youtu/.test(l[1]))?'비어 있는 부분은 아래 영상에서 확인하세요.':'원문에 없어 비워 두었습니다.'}</p>`:''}${tv(r.video)}
-<div class="cook"><section class="ing"><div class="h"><h2>재료</h2><span>${E(r.serves||'')}</span></div><div class="box">${r.groups.map(([t,g],a)=>`${t=='재료'?'':`<h3>${E(t)}</h3>`}<ul>${g.map(([n,q],b)=>li('i'+a+'-'+b,`<span>${E(n)}</span>${q?`<b>${E(q)}</b>`:''}`)).join('')}</ul>`).join('')}</div>${/\d[Tt]/.test(amt)?'<p class="unit">T는 밥숟가락, t는 작은술</p>':''}</section>
-<section class="steps"><div class="h"><h2>만드는 법</h2><span id="left"></span></div><div class="jump" role="group" aria-label="단계로 이동">${r.steps.map((_,i)=>`<button type="button" data-j="${i}" aria-label="${i+1}단계로 이동">${i+1}</button>`).join('')}</div>${det.some(Boolean)?'<p class="lead">굵은 글씨는 원 레시피, 아래 설명은 초보자를 위해 덧붙인 일반 조리 요령입니다.</p>':''}<ol>${r.steps.map((s,i)=>li('s'+i,`<em>${i+1}</em><span>${hot(s)}</span>`,extra(i),` id="st${i}"`)).join('')}</ol>
+  const dk=dishKey(r),dp=PH.dish?.[dk];
+  const goods=(t,g,a)=>{const L=g.map(([n,q],b)=>[n,q,'i'+a+'-'+b,ING(n)]),P=L.filter(x=>x[3]),pics=P.length>1,rest=pics?L.filter(x=>!x[3]):L;return(t=='재료'?'':`<h3>${E(t)}</h3>`)+(pics?`<ul class="goods">${P.map(([n,q,k,u])=>li(k,`${ingImg(u)}<span>${E(n)}</span>${q?`<b>${E(q)}</b>`:''}`)).join('')}</ul>`:'')+(rest.length?`<ul class="list">${rest.map(([n,q,k])=>li(k,`<span>${E(n)}</span>${q?`<b>${E(q)}</b>`:''}`)).join('')}</ul>`:'')};
+  $('#one').innerHTML=`<div class="scene">${pic(dk,0,'plate')}<a class="sq" href="#${last}" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg></a><button type="button" class="sq" id="fav" aria-pressed="${f}" aria-label="찜"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
+<header class="id"><h1>${E(r.name)}</h1>${r.aka?`<p>${E(r.aka)}</p>`:''}</header>
+${r.intro?`<p class="intro">${E(r.intro)}</p>`:''}${r.miss?`<p class="warn">${E(r.miss)}: ${r.links.some(l=>/youtu/.test(l[1]))?'비어 있는 부분은 아래 영상에서 확인하세요.':'원문에 없어 비워 두었습니다.'}</p>`:''}${figs([['셰프',r.chef],['재료',names(r).length+'가지'],['순서',r.steps.length+'단계'],['분량',r.serves&&r.serves.length<9?r.serves:''],['방송',yr?yr[0]+'년':'']])}${tv(r.video)}
+<div class="cook"><section class="ing"><div class="h"><h2>재료</h2><span>${E(r.serves||'')}</span></div>${r.groups.map(([t,g],a)=>goods(t,g,a)).join('')}${/\d[Tt]/.test(amt)?'<p class="unit">T는 밥숟가락, t는 작은술</p>':''}</section>
+<section class="steps"><div class="h"><h2>만드는 법</h2><span id="left"></span></div>${det.some(Boolean)?'<p class="lead">번호 옆 글은 원 레시피, 그 아래 설명은 초보자를 위해 덧붙인 일반 조리 요령입니다.</p>':''}<ol>${r.steps.map((s,i)=>li('s'+i,`<em>${String(i+1).padStart(2,'0')}</em><span>${hot(s)}</span>`,extra(i),` id="st${i}"`)).join('')}</ol>
 ${r.tips?`<div class="tips">${r.tips.map(t=>`<p>${E(t)}</p>`).join('')}</div>`:''}<div class="see">${(r.see||[]).map(i=>by[i]?`<a href="#${E(i)}">${E(by[i].name)} 레시피 보기${CH}</a>`:'').join('')}</div></section></div>
-${head('정보')}<dl class="group" style="margin-top:2px"><div><dt>셰프</dt><dd>${E(r.chef)}</dd></div>${r.date?`<div><dt>방송</dt><dd>${E(r.date.replace(/ 방송$/,''))}</dd></div>`:''}<div><dt>근거</dt><dd>${E(r.basis)}</dd></div>${r.links.map(([t,u])=>`<a href="${url(u)}" target="_blank" rel="noopener">${E(t)}${CH}</a>`).join('')}</dl>
+${head('정보')}<dl class="group" style="margin-top:2px"><div><dt>셰프</dt><dd>${E(r.chef)}</dd></div>${r.date?`<div><dt>방송</dt><dd>${E(r.date.replace(/ 방송$/,''))}</dd></div>`:''}<div><dt>근거</dt><dd>${E(r.basis)}</dd></div>${r.links.map(([t,u])=>`<a href="${url(u)}" target="_blank" rel="noopener">${E(t)}${CH}</a>`).join('')}${dp?`<div><dt>음식 사진</dt><dd>메뉴 종류에 맞춘 참고 사진. <a href="${url(dp.url)}" target="_blank" rel="noopener">${E(dp.by)}</a>, Unsplash</dd></div>`:''}</dl>
 ${near.length?head('비슷한 메뉴','#cat-'+I(r.cat))+strip(near):''}`;
-  started=false;mark(r);
+  mark(r);
 }
 /* 체크 상태를 화면에 반영 */
 const nextOf=r=>r.steps.findIndex((_,i)=>!(done[r.id]||[]).includes('s'+i));
@@ -384,17 +367,34 @@ function mark(r){
   const d=done[r.id]||[],n=nextOf(r),c=count(r),N=r.steps.length;
   $$('#one [data-k]').forEach(b=>{const on=d.includes(b.dataset.k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $$('#one .steps li').forEach((l,i)=>l.classList.toggle('now',i==n));
-  $$('.jump button').forEach((b,i)=>b.className=i==n?'now':d.includes('s'+i)?'d':'');
-  $('#left').textContent=n<0?'모두 완료':`${N-c}단계 남음`;$('#step').textContent=`${c} / ${N}단계`;
-  $('#go').textContent=n<0?'체크 모두 지우기':!started?(c?'이어서 조리':'조리 시작'):`${n+1}단계 완료`;
+  $('#left').textContent=n<0?'모두 완료':`${N-c}단계 남음`;$('#step').textContent=`${c} / ${N}단계`;$('#askone').hidden=!AI;
+  $('#go').textContent=n<0?'체크 모두 지우기':(c?'이어서 조리':'조리 시작');
 }
-const toStep=i=>$('#st'+i)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 const put=(id,a)=>{if(a.length)done[id]=a;else delete done[id];save('rb-done',done)};
+/* 조리 화면: 한 단계씩 크게. 주소는 #레시피id-cook */
+const used=(r,s)=>{const seen=new Set();return r.groups.flatMap(g=>g[1]).filter(([n])=>{n=n.replace(/\(.*/,'').trim();const w=n.split(' ').pop(),hit=n.length>1&&s.includes(n)||w.length>1&&s.includes(w)||n.length==1&&new RegExp('(^|[ ,])'+n.replace(/\W/g,c=>/[가-힣]/.test(c)?c:'')+'([을를이가은는과와,. ]|$)').test(s);if(!hit||seen.has(n))return false;seen.add(n);return true}).slice(0,8)};
+function cook(r){
+  const N=r.steps.length,d=done[r.id]||[],s=r.steps[at],x=DET[r.id]?.[at],p=PH.p?.[PH.use?.[r.id]?.[at]],U2=used(r,s);
+  $('#cook').innerHTML=`${pic(dishKey(r),0,'plate')}<div class="top"><button type="button" class="sq" id="shut" aria-label="조리 화면 닫기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><p>${E(r.name)}</p></div>
+<div class="mid"><div class="in"><div class="dash" aria-hidden="true">${N>18?'':r.steps.map((_,i)=>`<i class="${i==at?'n':d.includes('s'+i)?'d':''}"></i>`).join('')}</div><small>${at+1}단계, 전체 ${N}단계</small><p class="say" tabindex="-1">${hot(s)}</p>${x?`<p class="add">${E(x)}</p>`:''}${U2.length?`<h3>이 단계의 재료</h3><ul class="use">${U2.map(([n,q])=>{const u=ING(n);return`<li>${u?ingImg(u):''}<span>${E(n)}${q?`<b>${E(q)}</b>`:''}</span></li>`}).join('')}</ul>`:''}${p&&safe(p.src)?`<figure><img src="${p.src}" alt="${E(p.cap)}"><figcaption>${E(p.cap)}. 조리 동작 참고 사진</figcaption></figure>`:''}</div></div>
+<div class="bot"><button type="button" class="cta" id="prev"${at?'':' hidden'}>이전</button><button type="button" class="cta" id="next">${at<N-1?'다음 단계':'요리 끝내기'}</button></div>`;
+}
+const cooking=()=>/-cook$/.test(location.hash)?by[location.hash.slice(1,-5)]:null;
+$('#cook').addEventListener('click',e=>{const b=e.target.closest('button'),r=cooking();if(!b||!r)return;
+  if(b.id=='shut'){leave(r);return}
+  if(b.id=='prev'&&at)at--;
+  if(b.id=='next'){const a=done[r.id]||[];if(!a.includes('s'+at))put(r.id,[...a,'s'+at]);if(at==r.steps.length-1){leave(r);return}at++}
+  cook(r);$('#cook .say').focus({preventScroll:true})});
+let came=false;const leave=r=>{if(came)history.back();else location.replace('#'+r.id)};
 const MORE=['today','chefs','favs','info'];
 const VIEW=h=>/^cat-(\d|all)$/.test(h)?'cat':MORE.includes(h)?h:'home';
 let shown='';
 function route(){
-  const h=location.hash.slice(1),r=by[h],v=r?'one':VIEW(h);
+  const k=cooking(),h=location.hash.slice(1).replace(/-cook$/,m=>k?'':m),r=by[h],v=r?'one':VIEW(h);
+  $('#cook').hidden=!k;document.documentElement.style.overflow=k?'hidden':'';
+  if(k){if(!came){const n=nextOf(k);at=n<0?0:n}cook(k);if($('#one').dataset.id==k.id)return}
+  else if(r&&$('#one').dataset.id==r.id&&$('#one').innerHTML){$('#cook').innerHTML='';came=false;mark(r);return}
+  $('#one').dataset.id=r?r.id:'';
   if(!r)last=v=='home'?'menu':h;
   shown=r?'':last;
   for(const m of['home','cat','one',...MORE])$('#'+m).hidden=m!=v;
@@ -421,12 +421,11 @@ $$('.who').forEach(x=>x.addEventListener('click',e=>{const b=e.target.closest('b
 $('#today').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mv){from+=+b.dataset.mv;day=from}else day=+b.dataset.day;today();if(b.dataset.day)$(`[data-day="${day}"]`).focus({preventScroll:true})});
 $('#one').addEventListener('click',e=>{const id=location.hash.slice(1),r=by[id],b=e.target.closest('button');if(!b||!r)return;
   if(b.id=='fav'){fav=fav.includes(id)?fav.filter(i=>i!=id):[...fav,id];save('rb-fav',fav);b.setAttribute('aria-pressed',fav.includes(id));return}
-  if(b.dataset.j){toStep(b.dataset.j);return}
   const k=b.dataset.k,a=done[id]||[];put(id,a.includes(k)?a.filter(i=>i!=k):[...a,k]);mark(r)});
-$('#go').addEventListener('click',()=>{const r=by[location.hash.slice(1)];if(!r)return;let n=nextOf(r);
-  if(n<0){put(r.id,[]);started=false;mark(r);scrollTo(0,0);return}
-  if(started){put(r.id,[...(done[r.id]||[]),'s'+n]);n=nextOf(r)}
-  started=true;mark(r);if(n>=0)toStep(n)});
+$('#go').addEventListener('click',()=>{const r=by[location.hash.slice(1)];if(!r)return;const n=nextOf(r);
+  if(n<0){put(r.id,[]);mark(r);scrollTo(0,0);return}
+  at=n;came=true;location.hash=r.id+'-cook'});
+$('#askone').addEventListener('click',()=>{const r=by[location.hash.slice(1)];if(!r)return;$('#q').value=r.name+' ';location.hash='menu';setTimeout(()=>{$('#q').focus()},60)});
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}),opt=f=>get(f).catch(()=>null);
 Promise.all([get('recipes.json'),get('pending.json'),opt('details.json'),opt('photos.json')]).then(([a,b,c,d])=>{
   R=a;U=b;DET=c||{};PH=d||PH;for(const r of R){by[r.id]=r;r.main=main(r);r.names=names(r).map(norm);r.key=norm([r.name,r.aka,r.chef,r.chef=='어남선생'?'류수영':'',r.cat,...r.groups.flatMap(g=>g[1].map(i=>i[0]))].join(' '))}
