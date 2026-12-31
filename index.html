@@ -47,7 +47,7 @@ h1{font-size:31px;line-height:1.25}h2{font-size:23px;line-height:1.3}
 .h a{flex:none;font-size:15px;color:var(--sub);text-decoration:none;min-height:44px;display:flex;align-items:center}.h span{color:var(--sub);font-size:15px}
 /* 대표 메뉴: 접시 사진이 오른쪽 위로 넘친다 */
 .hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;margin:18px calc(-1*var(--pad)) 0;padding:0 var(--pad);text-decoration:none}
-.plate{border-radius:50%;object-fit:cover;background:var(--soft);aspect-ratio:1}
+.plate{display:block;border-radius:50%;object-fit:cover;background:var(--soft);aspect-ratio:1}
 .hero .plate{position:absolute;right:-56px;top:0;width:min(300px,74vw)}
 .hero>div{position:relative;max-width:calc(100% - 20px);padding-top:206px}
 .hero small{display:inline-block;font-size:14px;color:var(--sub);background:#fff;border-radius:8px;padding:1px 8px 1px 0}.hero b{display:block;font:400 34px/1.2 var(--serif);letter-spacing:-.03em;margin-top:2px}
@@ -56,7 +56,7 @@ h1{font-size:31px;line-height:1.25}h2{font-size:23px;line-height:1.3}
 /* 종류 */
 #cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 8px}
 #cats a{text-decoration:none;text-align:center;font-size:13.500px;letter-spacing:-.05em;font-weight:600;line-height:1.25;margin-inline:-3px}
-#cats img{width:calc(100% - 10px);max-width:84px;margin:0 auto 7px}
+#cats .plate{width:calc(100% - 10px);max-width:84px;margin:0 auto 7px}
 #cats small{display:block;font-weight:400;font-size:13px;color:var(--sub)}#cats .no{opacity:.35}
 /* 사진 카드 */
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding:2px var(--pad) 8px;scroll-padding-inline:var(--pad)}.strip::-webkit-scrollbar{display:none}
@@ -83,7 +83,7 @@ h1{font-size:31px;line-height:1.25}h2{font-size:23px;line-height:1.3}
 .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.slots a{display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 8px;border-radius:14px;border:1px solid var(--line);text-decoration:none;line-height:1.3}
 /* 셰프 */
 .stat{flex:0 0 min(210px,58vw);scroll-snap-align:start;position:relative;overflow:hidden;height:224px;border-radius:20px;border:1px solid var(--line);padding:16px;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end}
-.stat img{position:absolute;right:-34px;top:-34px;width:150px}
+.stat .plate{position:absolute;right:-34px;top:-34px;width:150px}
 .stat b{font:400 23px/1.3 var(--serif)}.stat p{font-size:14px;color:var(--sub)}
 /* 방송 영상 */
 .tv{margin-top:18px;max-width:720px}.tv iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:18px;background:var(--btn)}.tv p{margin-top:6px;font-size:13px;color:var(--sub)}
@@ -215,7 +215,8 @@ const I=c=>CATS.indexOf(c);
 /* 음식과 재료 사진: 음식은 photos.json의 dishFor가 메뉴마다 정하고, 재료는 이름 규칙으로 고른다 */
 const safe=u=>/^photos\/[\w.-]+$/.test(u||'')?u:'';
 const dishKey=r=>PH.dishFor?.[r.id]||PH.dishCat?.[r.cat];
-const pic=(k,small,cls)=>{const p=PH.dish?.[k],u=safe(p&&(small?p.s:p.src));return u?`<img class="${cls}" src="${u}" alt="" ${small?'loading="lazy" width="240" height="240"':'width="800" height="800"'}>`:`<span class="${cls}"></span>`};
+/* 목록용 작은 사진은 7x7로 모은 한 장에서 자리(at)만 골라 보여 준다 */
+const pic=(k,small,cls)=>{const p=PH.dish?.[k],u=safe(p&&(small?p.s:p.src));return!u?`<span class="${cls}"></span>`:small?`<span class="${cls}" style="background:url(${u}) ${p.at.map(n=>(n*100/6).toFixed(3)+'%').join(' ')}/700% 700%"></span>`:`<img class="${cls}" src="${u}" alt="" width="800" height="800">`};
 const ING=n=>{n=n.replace(/\(.*/,'').trim();if(!n||new RegExp(PH.ingNot||'^$').test(n))return'';for(const[k,x]of PH.ingRule||[])if(new RegExp(x).test(n))return safe(PH.ing?.[k]?.src);return''};
 /* 원 레시피에 분량이 없으면 참고 분량을 흐리게 보여 준다 */
 const qty=(r,n,q)=>q?`<b>${E(q)}</b>`:REF[r.id]?.[n]?`<b class="ref">참고 ${E(REF[r.id][n])}</b>`:'';
