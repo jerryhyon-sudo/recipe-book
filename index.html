@@ -224,6 +224,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .stat{background:#fff;border:0;border-radius:24px;box-shadow:var(--up);height:206px}.stat p+p{color:var(--btn);font-weight:600}
 .box,.about .in>div{background:#fff;border:0;border-radius:24px;box-shadow:var(--up);padding:18px;margin-top:12px}.about .in{gap:12px;margin-top:12px}.about .in>div{margin:0}.setup li::before{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e8effe;font-size:16px}
 .group{background:#fff;border-radius:24px;box-shadow:var(--up);padding:6px 18px;margin-top:12px}.card .group{background:none;box-shadow:none;padding:0;margin:0}.group>div,.group>a{border-color:#edeff3}.group>:last-child{border-bottom:0}
+.about>p{line-height:1.6;margin:0 0 4px;word-break:keep-all}.about>.by{font-size:13px;color:var(--sub);margin:8px 0 0}.about>.by a{color:inherit}
 .more{padding-top:10px}.more li{border-color:#edeff3}.more li:last-child{border-bottom:0}
 .ask{border-radius:28px;background:linear-gradient(100deg,#6a3df0,#2f6bf0)}#cookbar #askone{background:var(--vio);padding:0 16px}
 .none{background:#fff;border-radius:24px;box-shadow:var(--up);margin-top:12px}.tips{background:var(--soft);border-radius:18px}.see a{border-radius:26px;padding:8px 18px}.prog span{background:var(--btn)}
@@ -282,7 +283,10 @@ const CHEFS=['어남선생','이연복','차승원','김수미','우리집'];
 const NOTE={'어남선생':'류수영의 집밥','이연복':'중식과 집밥','차승원':'편스토랑 연말특집','김수미':'수미네 반찬과 집밥','우리집':'입맛에 맞게 바꾼 메뉴'};
 /* 유튜브 공식 플레이어: 외부 프레임을 막는 곳에서는 링크만 보인다 */
 const LIVE=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
-const tv=v=>v&&LIVE&&navigator.onLine&&/^[\w-]{11}$/.test(v.id)?`<div class="tv"><iframe src="https://www.youtube.com/embed/${v.id}?rel=0&playsinline=1${v.t?'&start='+(v.t|0):''}" title="방송 영상" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>방송 영상. 유튜브 ${E(v.ch)} 채널 제공</p></div>`:'';
+const kind=v=>v.ch=='이연복의 복주머니'?'셰프 공식 영상':'방송 영상';
+const tv=v=>v&&LIVE&&navigator.onLine&&/^[\w-]{11}$/.test(v.id)?`<div class="tv"><iframe src="https://www.youtube.com/embed/${v.id}?rel=0&playsinline=1${v.t?'&start='+(v.t|0):''}" title="방송 영상" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>${kind(v)}. 유튜브 ${E(v.ch)} 채널 제공</p></div>`:'';
+/* 정보에는 영상 링크 하나만. 영상이 없으면 원문 링크 하나(우리집은 바탕이 된 글 모두) */
+const src=r=>r.video?[[kind(r.video)+' 보기',`https://www.youtube.com/watch?v=${r.video.id}${r.video.t?`&t=${r.video.t|0}s`:''}`]]:r.chef=='우리집'?r.links:[r.links.find(l=>/youtu/.test(l[1]))||r.links[0]];
 const SEASON=/^(소금|굵은소금|맛소금|꽃소금|천일염|설탕|간장|진간장|양조간장|국간장|맛간장|식초|참기름|들기름|식용유|물|찬물|통깨|깨|깨소금|후추|통후추|후춧가루|올리고당|치킨스톡|다진 마늘|다진 생강|생강|마늘|통마늘|고춧가루|고추장|된장|쌈장|참치액|참치액젓|멸치액젓|까나리액젓|새우젓|굴소스|케첩|물엿|미림|맛술|MSG|미원|파슬리|.*꼬치|.*냄비|.*식용유)$/;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -446,7 +450,7 @@ function one(r){
 <div class="cook"><section class="ing"><div class="h"><h2>재료</h2><span>${E(r.serves||'')}</span></div>${r.groups.map(([t,g],a)=>goods(t,g,a)).join('')}${/\d[Tt]/.test(amt)?'<p class="unit">T는 밥숟가락, t는 작은술</p>':''}${REF[r.id]?'<p class="unit">참고라고 적힌 분량은 원 레시피에 없어 2~3인분 기준으로 덧붙인 값입니다. 간을 보며 조절하세요.</p>':''}</section>
 <section class="steps"><div class="h"><h2>만드는 법</h2><span id="left"></span></div>${det.some(Boolean)?'<p class="lead">번호 옆 글은 원 레시피, 그 아래 설명은 초보자를 위해 덧붙인 일반 조리 요령입니다.</p>':''}<ol>${r.steps.map((s,i)=>li('s'+i,`<em>${String(i+1).padStart(2,'0')}</em><span>${hot(s)}</span>`,extra(i),` id="st${i}"`)).join('')}</ol>
 ${r.tips?`<div class="tips">${r.tips.map(t=>`<p>${E(t)}</p>`).join('')}</div>`:''}<div class="see">${(r.see||[]).map(i=>by[i]?`<a href="#${E(i)}">${E(by[i].name)} 레시피 보기${CH}</a>`:'').join('')}</div></section></div>
-<section class="card">${head('정보')}<dl class="group"><div><dt>셰프</dt><dd>${E(r.chef)}</dd></div>${r.date?`<div><dt>방송</dt><dd>${E(r.date.replace(/ 방송$/,''))}</dd></div>`:''}<div><dt>근거</dt><dd>${E(r.basis)}</dd></div>${r.links.map(([t,u])=>`<a href="${url(u)}" target="_blank" rel="noopener">${E(t)}${CH}</a>`).join('')}${dp?`<div><dt>음식 사진</dt><dd>${dp.ai?'방송 화면이 아니라 AI로 만든 이미지':`방송 화면이 아닌 참고 사진. <a href="${url(dp.url)}" target="_blank" rel="noopener">${E(dp.by)}</a>, ${dp.lurl?`<a href="${url(dp.lurl)}" target="_blank" rel="noopener">${E(dp.lic)}</a>`:E(dp.lic)}. 크기와 색을 보정함`}</dd></div>`:''}</dl></section>
+<section class="card about">${head('정보')}${r.video?.sum?`<p>${E(r.video.sum)}</p>`:''}<div class="group">${src(r).map(([t,u])=>`<a href="${url(u)}" target="_blank" rel="noopener">${E(t)}${CH}</a>`).join('')}</div>${dp?`<p class="by">${dp.ai?'음식 사진은 방송 화면이 아니라 AI로 만든 이미지':`음식 사진은 참고용. <a href="${url(dp.url)}" target="_blank" rel="noopener">${E(dp.by)}</a>, ${dp.lurl?`<a href="${url(dp.lurl)}" target="_blank" rel="noopener">${E(dp.lic)}</a>`:E(dp.lic)}. 크기와 색을 보정함`}</p>`:''}</section>
 ${near.length?head('비슷한 메뉴','#cat-'+I(r.cat))+strip(near):''}`;
   mark(r);
 }
