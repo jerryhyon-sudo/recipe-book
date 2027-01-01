@@ -231,15 +231,15 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 #app{flex:none;height:46px;padding:0 15px;border-radius:23px;background:var(--btn);color:#10192e;font-weight:600;font-size:15px;white-space:nowrap}
 #panel{flex:1 0 100%;padding:12px;border-radius:24px;background:#2e2e2ef2;box-shadow:inset 0 0 0 1px #595b5b}
 #panel .chips{margin:0;gap:8px}#panel .chips button{flex:1 1 auto;border:0;background:#3d3f3e;box-shadow:inset 0 0 0 1px #595b5b}#panel .chips [aria-pressed=true]{background:var(--btn);color:#10192e;box-shadow:none}
-.ring{position:relative;flex:1 1 0;min-height:180px;margin-bottom:-34px;overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(80% 62% at 50% 52%,color-mix(in oklab,var(--glow) 85%,transparent),transparent),linear-gradient(color-mix(in oklab,var(--glow) 45%,#0d0d0f),#0d0d0f)}
+.ring{position:relative;flex:1 1 0;min-height:150px;margin-bottom:-34px;overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(80% 62% at 50% 52%,color-mix(in oklab,var(--glow) 85%,transparent),transparent),linear-gradient(color-mix(in oklab,var(--glow) 45%,#0d0d0f),#0d0d0f)}
 .ring.drag{cursor:grabbing}.ring>*{position:absolute;left:0;top:0}
-/* plates.webp: 위는 접시 10칸씩 12줄, 그 아래 왼쪽은 돌림판, 오른쪽은 종류 사진 */
-.disc{transform-origin:0 0;pointer-events:none;border-radius:50%;background:url(photos/plates.webp) 0 100%/160% auto}
+/* plates2.webp: 위는 접시 10칸씩 12줄, 그 아래 왼쪽은 돌림판, 오른쪽은 종류 사진 */
+.disc{transform-origin:0 0;pointer-events:none;border-radius:50%;background:url(photos/plates2.webp) 0 100%/160% auto}
 .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(60% 50% at 50% 88%,var(--glow),transparent);mix-blend-mode:screen;opacity:.55}
 .sh{width:400px;height:150px;margin:-75px 0 0 -200px;background:radial-gradient(closest-side,rgb(0 0 0/.92) 45%,transparent);pointer-events:none}
 .pl{width:400px;height:328px;margin:-164px 0 0 -200px;will-change:transform}
 .pl i,.pl canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.pl i{top:-36px;height:400px;background:url(photos/plates.webp);background-size:1000% auto}
+.pl i{top:-36px;height:400px;background:url(photos/plates2.webp);background-size:1000% auto}
 .pl canvas{opacity:0;transition:opacity .25s}.pl canvas.on{opacity:1}
 #steam{pointer-events:none;z-index:90}
 .ra{z-index:99!important;display:none}
@@ -258,10 +258,10 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .do a{background:var(--btn);color:#10192e}.do button,.pill{background:#3d3f3e;box-shadow:inset 0 0 0 1px #595b5b}
 .do .ic{width:20px;height:20px}
 .pick{padding:var(--g) 14px 0}
-.cats{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));gap:10px 6px}
-.cats button{display:flex;flex-direction:column;align-items:center;height:60px;border-radius:16px;overflow:hidden;background:var(--card);font-size:13px;line-height:22px;font-weight:600;letter-spacing:-.05em;white-space:nowrap;position:relative}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));gap:10px 6px;--ph:60px}
+.cats button{display:flex;flex-direction:column;align-items:center;height:calc(var(--ph) + 24px);border-radius:16px;overflow:hidden;background:var(--card);font-size:13px;line-height:22px;font-weight:600;letter-spacing:-.05em;white-space:nowrap;position:relative}
 .cats button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff24}
-.cats i{flex:1;width:100%;margin-bottom:1px;position:relative;overflow:hidden}.cats u{position:absolute;left:0;top:50%;width:100%;aspect-ratio:264/168;transform:translateY(-50%);background:url(photos/plates.webp) 0 0/909.09% auto}
+.cats i{flex:none;width:100%;height:var(--ph);margin-bottom:1px;position:relative;overflow:hidden}.cats u{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;transform:translateY(-50%);background:url(photos/plates2.webp) 0 0/909.09% auto}
 .cats span{padding:0 5px}
 .cats :disabled{opacity:.35;cursor:default}
 .cats [aria-pressed=true]{background:var(--btn);color:#10192e}.cats [aria-pressed=true]::after{box-shadow:inset 0 0 0 2px var(--btn)}
@@ -276,13 +276,13 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .pill{display:flex;align-items:center;justify-content:center;width:100%;height:50px;margin-top:16px;border-radius:25px;font-weight:600}
 #home .wrap .card,#home .wrap .none,#home .wrap .box{box-shadow:none;margin:12px 0 0;padding:0;background:none}#home .wrap .lead{margin-top:4px}
 .finding .ring,.finding .dish{display:none}.finding .show{height:auto;min-height:0;padding-top:64px}.finding .find{position:static;margin:10px 14px 0}.finding .show{padding-top:0}
-@media(max-height:690px) and (max-width:899px){#home{--g:15px;--i:12px}.do{padding-bottom:14px}.cats{gap:8px 6px}.cats button{height:56px}.show{min-height:495px}}
+@media(max-height:690px) and (max-width:899px){#home{--g:15px;--i:12px}.do{padding-bottom:14px}.cats{gap:8px 6px;--ph:46px}.show{min-height:495px}}
 @media(max-width:359px){#home .who button{font-size:14px;padding:0 2px}#app{padding:0 11px;font-size:14px}}
 @media(min-width:900px){
 #home .bar0{padding-inline:var(--hm)}#home .who{display:flex;justify-content:flex-start;gap:10px}#home .who button{flex:none;height:68px;padding:0 10px;font-size:17px}.list{scroll-margin-top:84px}
 #tabs{inset:7px max(32px,calc(50vw - 688px)) auto auto;margin:0;padding:4px;z-index:160}
 #tabs a{flex:none;flex-direction:row;gap:6px;height:44px;padding:0 15px;font-size:16px}#tabs a .ic{width:21px;height:21px}
-.show{display:block;height:calc(100vh - 69px);min-height:660px;max-height:1000px;overflow:clip}
+.show{display:block;height:calc(100vh - 69px);min-height:700px;max-height:1000px;overflow:clip}
 .ring{position:absolute;inset:0;margin:0;background:radial-gradient(44% 62% at 68% 54%,color-mix(in oklab,var(--glow) 90%,transparent),transparent),linear-gradient(color-mix(in oklab,var(--glow) 40%,#0d0d0f),#0d0d0f)}
 .find,.dish,.pick,.finding .find{position:relative;inset:auto;width:452px;margin:0 0 0 var(--hm)}.dish,.pick{z-index:110}
 .find{padding-top:20px}.find .in{border-radius:25px}#q,#filter{height:48px}.find .in>.ic{top:13px}
@@ -291,7 +291,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .figs{padding:20px 20px 0}.figs div{height:68px;border-radius:20px}.figs dt{font-size:14px}.figs dd{font-size:18px}
 .do{padding:20px 20px 24px}.do>*{height:54px;border-radius:27px;font-size:17px}
 .pick{margin-top:24px;padding:20px;background:var(--card);border-radius:28px;box-shadow:inset 0 0 0 1px var(--line)}
-.cats{gap:12px 8px}.cats button{height:72px;font-size:14px;line-height:25px;background:#38393b}.cats button[aria-pressed=true]{background:var(--btn)}
+.cats{gap:12px 8px;--ph:68px}.cats button{height:94px;font-size:14px;line-height:25px;background:#38393b}.cats button[aria-pressed=true]{background:var(--btn)}
 #home .who button:hover{color:#fff}.cats button:not([aria-pressed=true]):hover{background:#4b4d4c}.do a:hover{background:#7d9ffa}.do button:hover,.pill:hover{background:#4b4d4c}
 .ra{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:rgb(61 63 62/.85);box-shadow:inset 0 0 0 1px #77797a}.ra:hover{background:#5a5c5b}
 .wrap{margin:28px var(--hm) 0;padding:32px;max-width:none}.wrap h2{font-size:28px}.pill{width:auto;display:inline-flex;padding:0 28px;margin-right:8px}
@@ -500,7 +500,7 @@ function home(){
   const C=A.filter(r=>w.every(x=>r.key.includes(x)));let L=C.filter(r=>!kindOn||r.cat==kindOn);
   L.sort((a,b)=>!a.miss==!b.miss?0:a.miss?1:-1);if(w.length)L.sort((a,b)=>w.some(x=>norm(b.name).includes(x))-w.some(x=>norm(a.name).includes(x)));
   $('#home').classList.toggle('finding',!!q);
-  $('#cats').innerHTML=CATS.map((c,i)=>`<button type="button" data-cat="${c}" aria-pressed="${c==kindOn}"${C.some(r=>r.cat==c)||c==kindOn?'':' disabled'}><i><u style="background-position:${((1512+i%3*268)/2136*100).toFixed(3)}% ${((2880+(i/3|0)*172)/4212*100).toFixed(3)}%"></u></i><span>${c}</span></button>`).join('');
+  $('#cats').innerHTML=CATS.map((c,i)=>`<button type="button" data-cat="${c}" aria-pressed="${c==kindOn}"${C.some(r=>r.cat==c)||c==kindOn?'':' disabled'}><i><u style="background-position:${((1512+i%3*268)/2136*100).toFixed(3)}% ${((2880+(i/3|0)*268)/4116*100).toFixed(3)}%"></u></i><span>${c}</span></button>`).join('');
   let t=(q?`'${q}' `:'')+([chef,kindOn].filter(Boolean).join(' ')||(q?'메뉴':'전체 메뉴')),lead='',P=[],top='';
   if(w.length){
     P=full||short||kindOn?[]:U.filter(r=>(!chef||r.chef==chef)&&w.every(x=>norm(r.name).includes(x)));
