@@ -259,6 +259,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 <div><h2>이연복 레시피의 근거</h2><ul><li>공식 레시피: 유튜브 이연복의 복주머니와 알토란이 영상 설명란에 올린 재료와 순서</li><li>방송 레시피 정리 글: 현지에서 먹힐까 중국편 메뉴를 정리한 글</li><li>재현 레시피: 냉장고를 부탁해, 오늘 뭐 먹지 등을 보고 시청자가 만든 글이라 방송 분량과 다를 수 있음</li><li>영상 설명의 끝부분을 읽지 못한 메뉴가 있음. 담기 같은 짧은 마무리는 앞 내용에 맞춰 적었고, 중요한 순서나 분량이 빠지면 일부 미확인으로 표시</li></ul></div>
 <div><h2>차승원 레시피의 근거</h2><p>방송 화면이 아니라 방송을 정리한 기사입니다. 분량이 비어 있으면 기사에 수치가 없는 경우입니다.</p></div>
 <div><h2>김수미 레시피의 근거</h2><ul><li>방송 정리 기사: 수미네 반찬 방송 내용을 정리한 기사. 기사에 수치가 없으면 분량을 비워 두었음</li><li>공식 레시피: 수미네 반찬과 익스큐수미 프로그램 계정이 만개의레시피에 올린 글</li><li>재현 레시피: 시청자가 만든 글이라 방송 분량과 다를 수 있음</li><li>수미네 반찬에서 다른 셰프나 출연자가 만든 메뉴는 뺐음</li><li>방송 영상: tvN 계열 공식 유튜브 채널의 영상이며, 저장하거나 캡처하지 않고 유튜브에서 바로 재생함</li></ul></div>
+<div><h2>우리집 레시피의 근거</h2><p>방송 레시피가 아닙니다. 공개된 레시피를 바탕으로 우리집 입맛에 맞게 재료를 바꾼 메뉴이며, 바탕이 된 글은 각 레시피 아래 정보에 있습니다.</p></div>
 <div><h2>출처</h2><p><a href="https://commons.wikimedia.org">위키미디어 공용</a>과 <a href="https://unsplash.com">Unsplash</a>(음식, 재료 참고 사진. 촬영자와 이용 조건은 각 레시피 아래 정보에 표시. 일부 음식 사진은 AI로 만든 이미지이며 정보에 따로 표시), <a href="https://www.youtube.com/playlist?list=PLg2BLEVqgZxV3fGRjFyLxN87pv8Kku9nl">KBS 어남선생 재생목록</a>, <a href="https://www.youtube.com/channel/UCaAka9CN4naD3FzHX6AvpqA">이연복의 복주머니</a>, <a href="https://m.10000recipe.com">만개의레시피</a>, <a href="https://www.chefclip.kr">셰프클립</a>, 메뉴별 기사. 영상을 모두 조회하지는 못해 빠진 메뉴가 더 있을 수 있습니다.</p></div>
 </div></section>
 </main>
@@ -277,8 +278,8 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),E=s=>Str
 const url=u=>/^https:\/\//.test(u)?E(u):'#';
 const CATS=['고기','닭','국과 찌개','해산물','반찬과 전','분식','면','밥과 죽','간식과 빵','소스와 양념'];
 const TINT=['#f3dfe0','#fdeccb','#fbdfd3','#dbe8fb','#e0f1e4','#f8dcea','#e2dcf8','#f5efd6','#f0e4da','#dfe4ee'];
-const CHEFS=['어남선생','이연복','차승원','김수미'];
-const NOTE={'어남선생':'류수영의 집밥','이연복':'중식과 집밥','차승원':'편스토랑 연말특집','김수미':'수미네 반찬과 집밥'};
+const CHEFS=['어남선생','이연복','차승원','김수미','우리집'];
+const NOTE={'어남선생':'류수영의 집밥','이연복':'중식과 집밥','차승원':'편스토랑 연말특집','김수미':'수미네 반찬과 집밥','우리집':'입맛에 맞게 바꾼 메뉴'};
 /* 유튜브 공식 플레이어: 외부 프레임을 막는 곳에서는 링크만 보인다 */
 const LIVE=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
 const tv=v=>v&&LIVE&&navigator.onLine&&/^[\w-]{11}$/.test(v.id)?`<div class="tv"><iframe src="https://www.youtube.com/embed/${v.id}?rel=0&playsinline=1${v.t?'&start='+(v.t|0):''}" title="방송 영상" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>방송 영상. 유튜브 ${E(v.ch)} 채널 제공</p></div>`:'';
@@ -423,7 +424,7 @@ function today(){
   $('#plan').innerHTML=(p[0]?hero(p[0],day?f(d,{month:'long',day:'numeric'})+'의 메뉴':'오늘의 메뉴'):'')+box(head('함께 추천하는 메뉴'),rows(p.slice(1,5)))+box(head('이름부터 15분 이내'),`<div class="slots">${q.map(r=>`<a href="#${E(r.id)}">${E(r.name)}</a>`).join('')}</div>`);
 }
 function chefs(){
-  $('#cheflist').innerHTML=`<div class="strip" style="margin-top:14px">${CHEFS.map((c,i)=>{const A=R.filter(r=>r.chef==c);return`<a class="stat" href="#cat-all" data-go="${c}">${pic(PH.dishCat?.[CATS[[4,6,2,3][i%4]]],1,'plate')}<b>${c}</b><p>${NOTE[c]}</p><p>${A.length}종</p></a>`}).join('')}</div>`+CHEFS.map(c=>{const P=picks(r=>r.chef==c),L=P.length?P:R.filter(r=>r.chef==c);return box(`<div class="h"><h2>${c} 메뉴</h2><a href="#cat-all" data-go="${c}">모두 보기${CH}</a></div>`,rows(L.slice(0,4)))}).join('');
+  $('#cheflist').innerHTML=`<div class="strip" style="margin-top:14px">${CHEFS.map((c,i)=>{const A=R.filter(r=>r.chef==c);return`<a class="stat" href="#cat-all" data-go="${c}">${pic(PH.dishCat?.[CATS[[4,6,2,3,7][i%5]]],1,'plate')}<b>${c}</b><p>${NOTE[c]}</p><p>${A.length}종</p></a>`}).join('')}</div>`+CHEFS.map(c=>{const P=picks(r=>r.chef==c),L=P.length?P:R.filter(r=>r.chef==c);return box(`<div class="h"><h2>${c} 메뉴</h2><a href="#cat-all" data-go="${c}">모두 보기${CH}</a></div>`,rows(L.slice(0,4)))}).join('');
 }
 const count=r=>(done[r.id]||[]).filter(k=>k[0]=='s'&&k.slice(1)<r.steps.length).length;
 function favs(){
