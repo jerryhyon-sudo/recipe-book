@@ -233,9 +233,20 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 @media(min-width:820px){.top,.kinds{padding-inline:28px}#hero .big .ph img,#plan .big .ph img{aspect-ratio:3.4}.card .rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}.duo a{padding-inline:26px}.who{max-width:560px}.cook{display:grid;grid-template-columns:5fr 8fr;gap:14px}.goods{flex-wrap:wrap}.scene .plate{top:0;right:0}#one .id,.lead1{padding-inline:28px}.lead1 .nums{max-width:620px}#cats .sk{width:70px;height:70px;border-radius:26px}#cats .sk .plate{width:54px}.about .in>div{min-height:100%}}
 #tabs [aria-current=page] .ic rect+path,#tabs [aria-current=page] .ic circle+path{stroke:#fff}
 #q:focus-visible{outline:none}.search:focus-within{box-shadow:0 0 0 3px #2f6bf038}
+/* 앱 설치 */
+#app{flex:none;height:44px;padding:0 15px;border-radius:22px;background:var(--btn);color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
+#home .hd{gap:8px}#home .hd>div{flex:1 1 auto}
+#inst{width:100%;max-width:480px;max-height:92dvh;margin:auto auto 0;border:0;border-radius:28px 28px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));background:#fff;color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#inst::backdrop{background:#16181c8c}
+#inst h2{font-size:23px;font-weight:800;padding-right:48px}#inst .x{position:absolute;right:12px;top:12px;width:46px;height:46px;display:grid;place-items:center;color:var(--sub)}
+#inst p{color:#444a54;margin-top:6px}#inst .cta{width:100%;margin-top:16px;text-decoration:none}#inst .alt{width:100%;min-height:48px;margin-top:8px;border:1px solid #dde1e7;border-radius:15px;font-weight:600}
+#inst ol{margin-top:6px}#inst li{padding:10px 0 2px}#inst li b{display:flex;gap:9px;font-weight:600;font-size:17px;line-height:1.4}#inst li b i{flex:none;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e8effe;color:var(--rust);font-style:normal;font-size:14px}
+#inst li svg{display:block;width:100%;height:auto;margin-top:7px}#inst li small{display:block;color:var(--sub);font-size:14px;margin:4px 0 0 34px}
+@media(min-width:820px){#inst{margin:auto;border-radius:28px}}
+@media(max-width:360px){#app{padding:0 11px;font-size:14px}#home .hd:has(#app:not([hidden])) h1{font-size:23px}}
 </style></head><body>
 <main id="home">
-<div class="top"><header class="hd"><div><p id="total">레시피를 불러오는 중</p><h1>오늘 뭐 해 먹을까요?</h1></div></header>
+<div class="top"><header class="hd"><div><p id="total">레시피를 불러오는 중</p><h1>오늘 뭐 해 먹을까요?</h1></div><button type="button" id="app" hidden>앱으로 설치</button></header>
 <div class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="메뉴, 재료, 문장으로 찾기" aria-label="메뉴, 재료, 셰프, 문장으로 찾기" autocomplete="off" enterkeyhint="search"><button type="button" id="filter" aria-label="조건 고르기" aria-expanded="false" aria-controls="panel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v5M6 13v7M12 4v9M12 17v3M18 4v3M18 11v9M3.500 11h5M9.500 15h5M15.500 9h5"/></svg></button></div>
 <div id="panel" hidden><b>조건</b><div class="chips" id="conds"></div></div>
 <div class="chips who" role="group" aria-label="셰프"></div></div>
@@ -272,6 +283,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 <a href="#favs" aria-label="찜"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z"/></svg><span>찜</span></a>
 <a href="#info" aria-label="안내"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.1"/></svg><span>안내</span></a></nav>
 <div id="cookbar" hidden><div><p role="status">진행<b id="step"></b></p><button type="button" id="askone" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M10 3c.8 5 2.200 6.500 7 7.500-4.800 1-6.200 2.500-7 7.500-.8-5-2.200-6.500-7-7.500 4.800-1 6.200-2.500 7-7.500z"/></svg>질문</button><button type="button" id="go"></button></div></div>
+<dialog id="inst" aria-labelledby="insth"></dialog>
 <div id="cook" role="dialog" aria-modal="true" aria-label="조리 화면" hidden></div>
 <script>
 {
@@ -519,6 +531,69 @@ $('#go').addEventListener('click',()=>{const r=by[location.hash.slice(1)];if(!r)
   if(n<0){put(r.id,[]);mark(r);scrollTo(0,0);return}
   at=n;came=true;location.hash=r.id+'-cook'});
 $('#askone').addEventListener('click',()=>{const r=by[location.hash.slice(1)];if(!r)return;$('#q').value=r.name+' ';location.hash='menu';setTimeout(()=>{$('#q').focus()},60)});
+/* 앱 설치: 설치 창을 띄울 수 있으면 바로 띄우고, 아니면 기기에 맞는 그림 안내를 연다 */
+{const UA=navigator.userAgent,B=$('#app'),D=$('#inst'),SITE=location.origin+location.pathname+'?install=1';
+const IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,AND=/Android/.test(UA),PAD=IOS&&!/iPhone|iPod/.test(UA);
+const KAKAO=/KAKAOTALK/i.test(UA),INAPP=KAKAO||/NAVER\(|DaumApps|Instagram|FBAN|FBAV|\bLine\/|BAND\/|; wv\)/i.test(UA)||IOS&&!/Safari\//.test(UA);
+const OTHER=/CriOS|FxiOS|EdgiOS|Whale/.test(UA),VER=+(UA.match(/Version\/(\d+)/)||[])[1]||0,SAM=/SamsungBrowser/.test(UA);
+const DONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let ev=null;
+/* 그림: 회색 판 위에 실제 단추 모양을 그리고 누를 곳을 파란 테두리로 표시 */
+const I={menu:'M-8-5H8M-8 0H8M-8 5H3',ham:'M-8-6H8M-8 0H8M-8 6H8',dots:'M-7 0h.01M0 0h.01M7 0h.01',vdots:'M0-7v.01M0 0v.01M0 7v.01',share:'M0 3V-10M-4-6 0-10 4-6M-4-2H-7V9H7V-2H4',down:'M-6-3 0 3 6-3',back:'M3-7-4 0 3 7',fwd:'M-3-7 4 0-3 7',tabs:'M-7-3H4V8H-7ZM-3-3V-7H8V4H4',plus:'M-8-8H8V8H-8ZM0-4V4M-4 0H4',book:'M0-6C-3-8-6-8-9-7V6C-6 5-3 5 0 7 3 5 6 5 9 6V-7C6-8 3-8 0-6ZV7',re:'M6-5A8 8 0 1 0 8 1M7-9v5H2',phone:'M-5-9H5V9H-5ZM0-4V3M-3 0 0 3 3 0',home:'M-8-1 0-8 8-1V8H-8Z',star:'M0-8 2-2 8-2 3 2 5 8 0 4-5 8-3 2-8-2-2-2Z'};
+const ic=(k,x,y,on)=>`<path transform="translate(${x} ${y})" d="${I[k]}" fill="none" stroke="${on?'#2f6bf0':'#686e78'}" stroke-width="${/dots/.test(k)?4:2}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const hit=(x,y)=>`<circle cx="${x}" cy="${y}" r="18" fill="#e8effe" stroke="#2f6bf0" stroke-width="3"/>`;
+const T=(t,x,y,a='start',c='#16181c',w=600)=>`<text x="${x}" y="${y+5}" text-anchor="${a}" fill="${c}" font-size="15" font-weight="${w}" font-family="Pretendard">${t}</text>`;
+const box=(x,w,y=10,h=36)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="#fff"/>`;
+const pic=b=>`<svg viewBox="0 0 320 56" aria-hidden="true"><rect width="320" height="56" rx="16" fill="#eef0f4"/>${b}</svg>`;
+const addr=(x,w)=>box(x,w)+T('github.io',x+w/2,28,'middle','#686e78',400);
+const P={
+  s27:()=>pic(box(12,36)+ic('back',30,28)+addr(58,204)+hit(80,28)+ic('menu',80,28,1)+ic('re',242,28)+box(272,36)+ic('tabs',290,28)),
+  s26:()=>pic(box(12,36)+ic('back',30,28)+addr(58,204)+ic('re',242,28)+hit(290,28)+ic('dots',290,28,1)),
+  s18:()=>pic(ic('back',32,28)+ic('fwd',96,28)+hit(160,28)+ic('share',160,28,1)+ic('book',224,28)+ic('tabs',288,28)),
+  top:()=>pic(addr(12,256)+hit(290,28)+ic('share',290,28,1)),
+  chrome:()=>pic(ic('home',28,28)+addr(50,186)+ic('tabs',258,28)+hit(294,28)+ic('vdots',294,28,1)),
+  sam:()=>pic(ic('back',32,28)+ic('fwd',96,28)+ic('home',160,28)+ic('star',224,28)+hit(290,28)+ic('ham',290,28,1)),
+  end:k=>pic(ic('back',30,28)+ic('fwd',84,28)+hit(290,28)+ic(k,290,28,1)),
+  row:(k,t)=>pic(`<rect x="12" y="8" width="296" height="40" rx="13" fill="#e8effe" stroke="#2f6bf0" stroke-width="3"/>`+ic(k,38,28,1)+T(t,62,28)),
+  more:()=>pic(box(12,36)+box(92,36)+box(172,36)+ic('tabs',30,28)+ic('book',110,28)+ic('star',190,28)+hit(270,28)+ic('down',270,28,1)),
+  add:t=>pic(T('홈 화면에 추가',160,28,'middle')+`<rect x="244" y="9" width="64" height="38" rx="19" fill="#2f6bf0"/>`+T(t,276,28,'middle','#fff'))
+};
+const list=a=>`<ol>${a.map(([t,p,n],i)=>`<li><b><i>${i+1}</i><span>${t}</span></b>${p}${n?`<small>${n}</small>`:''}</li>`).join('')}</ol>`;
+function guide(){
+  if(INAPP){
+    const name=IOS?'Safari':'Chrome',href=KAKAO&&IOS?'kakaotalk://web/openExternal?url='+encodeURIComponent(SITE):AND?`intent://${SITE.replace(/^https?:\/\//,'')}#Intent;scheme=https;package=com.android.chrome;end`:'';
+    return[`먼저 ${name}에서 열어 주세요`,`${KAKAO?'카카오톡':'지금 이 앱'} 안에서는 설치할 수 없습니다. ${name}에서 열리면 설치 안내가 이어집니다.`,
+      (href?`<a class="cta" href="${E(href)}">${name}로 열기</a>`.replace('Chrome로','Chrome으로'):'')+
+      (KAKAO?`<p>위 단추가 안 되면 이렇게 여세요.</p>`+list(IOS?[['화면 오른쪽 아래 공유 단추를 누릅니다',P.end('share')],['Safari를 고릅니다',P.row('home','Safari')]]:[['화면 오른쪽 아래 점 세 개를 누릅니다',P.end('vdots')],['다른 브라우저로 열기를 누릅니다',P.row('share','다른 브라우저로 열기')]])
+        :`<button type="button" class="alt" data-copy>주소 복사</button><p>복사한 주소를 ${name} 주소창에 붙여 넣어도 됩니다.</p>`)];
+  }
+  if(IOS){
+    const last=[['더 보기를 누릅니다',P.more(),'이미 홈 화면에 추가가 보이면 건너뜁니다.'],['목록을 올려 홈 화면에 추가를 누릅니다',P.row('plus','홈 화면에 추가')],['오른쪽 위 추가를 누릅니다',P.add('추가'),'웹 앱으로 열기는 켜 둔 채로 둡니다.']];
+    const share=['공유를 누릅니다',P.row('share','공유')],seen='공유 단추가 이미 보이면 그것을 누르고 3번으로 갑니다.';
+    const first=PAD||OTHER?[['주소창 옆 공유 단추를 누릅니다',P.top(),OTHER?'안 보이면 브라우저 메뉴에서 공유를 찾습니다.':'']]
+      :VER>=27?[['주소 왼쪽의 줄 세 개를 누릅니다',P.s27(),'안 보이면 화면 아래 주소를 한 번 누릅니다.'],share]
+      :VER==26?[['주소 오른쪽의 점 세 개를 누릅니다',P.s26(),seen],share]
+      :[['화면 아래 공유 단추를 누릅니다',P.s18()]];
+    return['홈 화면에 앱으로 넣기','아래 그림에서 파란 곳을 차례로 누르세요.',list([...first,...last])];
+  }
+  if(ev)return['레시피북을 앱으로 설치할까요?','설치하면 홈 화면 아이콘으로 바로 열립니다.','<button type="button" class="cta" data-go>설치</button>'];
+  return['홈 화면에 앱으로 넣기','아래 그림에서 파란 곳을 차례로 누르세요. 잠시 뒤 설치 단추가 나오면 그것만 눌러도 됩니다.',
+    list(SAM?[['화면 오른쪽 아래 줄 세 개를 누릅니다',P.sam()],['현재 페이지 추가를 누릅니다',P.row('plus','현재 페이지 추가')],['홈 화면을 고르고 추가를 누릅니다',P.row('home','홈 화면')]]
+      :[['화면 오른쪽 위 점 세 개를 누릅니다',P.chrome()],['홈 화면에 추가를 누릅니다',P.row('phone','홈 화면에 추가')],['설치를 누릅니다',P.add('설치'),'아이콘이 홈 화면에 없으면 앱 목록에서 찾습니다.']])];
+}
+const draw=()=>{const[h,p,b]=guide();D.innerHTML=`<h2 id="insth" tabindex="-1">${h}</h2><button type="button" class="x" aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p>${p}</p>${b}`};
+const open=()=>{draw();if(!D.open)D.showModal();D.scrollTop=0;$('#insth').focus({preventScroll:true})};
+const go=async()=>{const e=ev;if(!e)return open();ev=null;if(D.open)D.close();try{e.prompt();if((await e.userChoice).outcome=='accepted')B.hidden=true}catch{open()}if(!IOS&&!AND)B.hidden=true};
+if(LIVE&&!DONE){
+  B.hidden=!(IOS||AND);
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;B.hidden=false;if(D.open&&!INAPP)draw()});
+  addEventListener('appinstalled',()=>{ev=null;B.hidden=true;if(D.open)D.close()});
+  B.addEventListener('click',go);
+  D.addEventListener('click',async e=>{if(e.target==D&&e.clientY<D.getBoundingClientRect().top||e.target.closest('.x'))return D.close();if(e.target.closest('[data-go]'))return go();
+    const c=e.target.closest('[data-copy]');if(c)try{await navigator.clipboard.writeText(SITE);c.textContent='복사했습니다'}catch{c.outerHTML=`<p>${E(SITE)}</p>`}});
+}
+if(/[?&]install=1/.test(location.search)){history.replaceState(null,'',location.pathname+location.hash);if(!B.hidden)open()}
+}
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}),opt=f=>get(f).catch(()=>null);
 Promise.all([get('recipes.json'),get('pending.json'),opt('details.json'),opt('photos.json'),opt('ref.json')]).then(([a,b,c,d,f])=>{
   R=a;U=b;DET=c||{};PH=d||PH;REF=f||{};for(const r of R){by[r.id]=r;r.main=main(r);r.names=names(r).map(norm);r.key=norm([r.name,r.aka,r.chef,r.chef=='어남선생'?'류수영':'',r.cat,...r.groups.flatMap(g=>g[1].map(i=>i[0]))].join(' '))}
