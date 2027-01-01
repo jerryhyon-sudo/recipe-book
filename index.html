@@ -297,7 +297,7 @@ const I=c=>CATS.indexOf(c);
 const safe=u=>/^photos\/[\w.-]+$/.test(u||'')?u:'';
 const dishKey=r=>PH.dishFor?.[r.id]||PH.dishCat?.[r.cat];
 /* 목록용 작은 사진은 7x7로 모은 한 장에서 자리(at)만 골라 보여 준다 */
-const pic=(k,small,cls)=>{const p=PH.dish?.[k],u=safe(p&&(small?p.s:p.src));return!u?`<span class="${cls}"></span>`:small?`<span class="${cls}" style="background:url(${u}) ${p.at.map(n=>(n*100/6).toFixed(3)+'%').join(' ')}/700% 700%"></span>`:`<img class="${cls}" src="${u}" alt="" width="800" height="800">`};
+const pic=(k,small,cls)=>{const p=PH.dish?.[k],u=safe(p&&(small?p.s:p.src));return!u?`<span class="${cls}"></span>`:small?`<span class="${cls}" style="background:url(${u}) ${p.at.map(n=>(n*100/9).toFixed(3)+'%').join(' ')}/1000% 1000%"></span>`:`<img class="${cls}" src="${u}" alt="" width="800" height="800">`};
 const ING=n=>{n=n.replace(/\(.*/,'').trim();if(!n||new RegExp(PH.ingNot||'^$').test(n))return'';for(const[k,x]of PH.ingRule||[])if(new RegExp(x).test(n))return safe(PH.ing?.[k]?.src);return''};
 /* 원 레시피에 분량이 없으면 참고 분량을 흐리게 보여 준다 */
 const qty=(r,n,q)=>q?`<b>${E(q)}</b>`:REF[r.id]?.[n]?`<b class="ref">참고 ${E(REF[r.id][n])}</b>`:'';
