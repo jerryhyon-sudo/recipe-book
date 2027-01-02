@@ -706,17 +706,19 @@ night.addEventListener?.('change',shade);
 /* 식탁: 접시 자리 10개가 둥글게 돌고, pos가 지금 맨 앞에 온 요리의 번호다 */
 {const HOTS=['고기','닭','국과 찌개','분식','면','밥과 죽'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const M=10,STEP=2*Math.PI/M,ring0=$('#ring'),mod=(a,b)=>((a%b)+b)%b;
+/* 접시 등록이 빠진 메뉴도 음식 사진을 흰 그릇에 담아 보여 준다 */
+const PT=r=>PH.plate?.[r.id]||[-1,30];
 let L=[],pos=0,to=0,v=0,mode='rest',W=0,H=0,S=0,cx=0,fy=0,rx=0,ry=0,front=null,raf=0,sig='';
 const slots=Array.from({length:M},()=>{const s=document.createElement('div'),p=document.createElement('div');s.className='sh';p.className='pl';p.innerHTML='<i></i><canvas></canvas>';$('#disc').after(s,p);return{s,p,i:p.firstChild,c:p.lastChild,r:null,job:null}});
 /* 맨 앞 접시는 음식 사진에서 접시 모양대로 오려 크게 그린다. 접시째 찍은 사진이 아니면 흰 그릇을 그려 담는다 */
 function plate(o){
-  const r=o.r,P=PH.plate[r.id],u=safe(PH.dish?.[dishKey(r)]?.src);if(!u)return;const im=new Image();o.job=im;
+  const r=o.r,P=PT(r),d=PH.dish?.[dishKey(r)],u=safe(d?.src);if(!u)return;const im=new Image();o.job=im;
   im.onload=()=>{if(o.job!=im||o.r!=r)return;const c=o.c,g=c.getContext('2d'),el=(x,y,a,b,t=0)=>{g.beginPath();g.ellipse(x,y,a,b,t,0,7)};c.width=800;c.height=656;
     if(P.length>2){const[,,x,y,a,b,t,q=1]=P,k=t*Math.PI/180,n=im.naturalWidth/800,hw=Math.hypot(a*Math.cos(k),b*Math.sin(k)),s=400/hw;
       g.translate(0,328*(1-q));g.scale(1,q);el(400,328,a*s,b*s,k);g.clip();g.drawImage(im,0,0,800*n,800*n,400-x*s,328-y*s,800*s,800*s)}
     else{const s=800/1596,z=(a,b)=>{const q=g.createLinearGradient(399+1074*s,328+752*s,399-1074*s,328-752*s);q.addColorStop(0,`rgb(${a},${a},${a})`);q.addColorStop(1,`rgb(${b},${b},${b})`);return q},f=(y,a,b,c)=>{el(399,(y-6)*s+9,a*s,b*s);g.fillStyle=c;g.fill()};
       f(642,798,636,z(188,233));f(637,792,628,z(222,248));f(648,700,552,z(226,196));
-      const y=642*s+9+3;g.save();el(399,y,676*s,530*s);g.clip();const n=Math.min(im.naturalWidth,im.naturalHeight);g.drawImage(im,(im.naturalWidth-n)/2,(im.naturalHeight-n)/2,n,n,-2*s,9-6*s,1600*s,1280*s);
+      const y=642*s+9+3;g.save();el(399,y,676*s,530*s);g.clip();const n=Math.min(im.naturalWidth,im.naturalHeight);g.drawImage(im,(im.naturalWidth-n)/2,d.y>=0?d.y*n:(im.naturalHeight-n)/2,n,n,-2*s,9-6*s,1600*s,1280*s);
       g.translate(399,y);g.scale(676*s,530*s);const q=g.createRadialGradient(0,0,.86,0,0,1);q.addColorStop(0,'#0000');q.addColorStop(.5,'rgb(0 0 0/.11)');q.addColorStop(1,'rgb(0 0 0/.45)');g.fillStyle=q;g.fillRect(-1,-1,2,2);g.restore()}
     c.classList.add('on')};
   im.src=u;
@@ -734,19 +736,19 @@ function place(){
   if(!L.length||!W)return;const base=Math.round(pos);
   for(let k=0;k<M;k++){
     const id=base-M/2+mod(k-(base-M/2),M),u=id-pos,o=slots[k],r=L[mod(id,L.length)],a=u*STEP,c=Math.cos(a),t=(c+1)/2;
-    if(o.r!==r){o.r=r;const q=PH.plate[r.id][0];o.i.hidden=q<0;o.i.style.backgroundPosition=`${q%10/9*100}% ${(q/10|0)*240/4140*100}%`;o.c.className='';o.job=null}
+    if(o.r!==r){o.r=r;const q=PT(r)[0];o.i.hidden=q<0;o.i.style.backgroundPosition=`${q%10/9*100}% ${(q/10|0)*240/4140*100}%`;o.c.className='';o.job=null}
     const e=Math.min(1,Math.abs(u)),sc=S/400*(.25+.27*t+.48*(1-e*e*(3-2*e))),x=cx+Math.sin(a)*rx,y=fy-ry*(1-c);
     const z=Math.round(t*40)*2+2;
     o.p.style.transform=`translate(${x}px,${y}px) scale(${sc})`;o.p.style.zIndex=z;o.p.style.filter=`brightness(${(.34+.36*t+.3*(1-e)).toFixed(3)})`;
     o.s.style.transform=`translate(${x+8*sc}px,${y+118*sc}px) scale(${sc*1.06})`;o.s.style.zIndex=z-1;
     o.p.dataset.id=id;const hide=L.length<3&&Math.abs(u)>.5;o.p.hidden=o.s.hidden=hide;
-    if((PH.plate[r.id][0]<0||Math.abs(u)<(mode=='rest'?1.4:.6)&&Math.abs(v)<.05)&&!o.job)plate(o);
+    if((PT(r)[0]<0||Math.abs(u)<(mode=='rest'?1.4:.6)&&Math.abs(v)<.05)&&!o.job)plate(o);
   }
   tell(L[mod(base,L.length)]);
 }
 let later=0;
 function tell(r){
-  if(r===front)return;front=r;$('#home').style.setProperty('--glow',`hsl(${PH.plate[r.id][1]} 70% 30%)`);
+  if(r===front)return;front=r;$('#home').style.setProperty('--glow',`hsl(${PT(r)[1]} 70% 30%)`);
   const say=$('#dish'),yr=(r.date||'').match(/\d{4}/);say.classList.add('swap');clearTimeout(later);
   later=setTimeout(()=>{$('#name').textContent=r.name;say.style.setProperty('--n',Math.max(6,r.name.length));$('#kind').textContent=r.cat;$('#figs').innerHTML=[['셰프',r.chef],['재료',names(r).length+'가지'],['순서',r.steps.length?r.steps.length+'단계':'없음'],...(yr?[['방송',yr[0]+'년']]:[])].map((x,i)=>`<div><dt>${x[0]}</dt><dd class="n${i}">${E(x[1])}</dd></div>`).join('');$('#open').href='#'+r.id;say.classList.remove('swap')},mode=='spin'?60:130);
 }
@@ -809,7 +811,10 @@ ring=()=>{
   const d=new Date(),now=[chef,kindOn,short,d.toDateString()].join();if(now==sig)return;sig=now;
   const PL=PH.plate||{},ok=r=>PL[r.id]&&(PL[r.id].length<3||PL[r.id][0]<0||dishKey(r)=='ai-'+r.id);
   const pick=f=>R.filter(r=>ok(r)&&f(r)&&(!kindOn||r.cat==kindOn)&&(chef||PL[r.id].length>2&&PL[r.id][0]>=0&&(kindOn||r.cat!='소스와 양념')));
-  let A=pick(r=>pass(r)&&(chef=='우리집'||inTime(r,d)));if(!A.length)A=pick(pass);if(!A.length)A=pick(r=>!chef||r.chef==chef);if(!A.length)return;
+  let A=pick(r=>pass(r)&&(chef=='우리집'||inTime(r,d)));if(!A.length)A=pick(pass);
+  /* 고른 셰프와 종류에 접시가 하나도 없으면 앞서 고른 메뉴가 그대로 남으므로, 음식 사진으로 접시를 차린다 */
+  const any=f=>PH.dish?R.filter(r=>f(r)&&(!kindOn||r.cat==kindOn)):[],mine=r=>!chef||r.chef==chef;
+  if(!A.length)A=any(r=>pass(r)&&inTime(r,d));if(!A.length)A=any(pass);if(!A.length)A=pick(mine);if(!A.length)A=any(mine);if(!A.length)return;
   /* 날짜마다 순서가 바뀌고, 같은 종류가 이어지지 않게 섞는다 */
   let s=d.getFullYear()*400+d.getMonth()*31+d.getDate();const B={};
   A.map(r=>{s=(s*1103515245+12345)%2147483648;return[s,r]}).sort((a,b)=>a[0]-b[0]).forEach(([,r])=>(B[r.cat]??=[]).push(r));
