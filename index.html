@@ -323,7 +323,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 <section class="show" aria-label="돌려 고르는 식탁">
 <div class="find"><div class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="메뉴, 재료, 문장으로 찾기" aria-label="메뉴, 재료, 셰프, 문장으로 찾기" autocomplete="off" enterkeyhint="search"><button type="button" id="filter" aria-label="조건 고르기" aria-expanded="false" aria-controls="panel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v5M6 13v7M12 4v9M12 17v3M18 4v3M18 11v9M3.500 11h5M9.500 15h5M15.500 9h5"/></svg></button></div><button type="button" id="app" hidden>앱 설치</button>
 <div id="panel" hidden><div class="chips" id="conds" role="group" aria-label="조건"></div></div></div>
-<div class="ring" id="ring" tabindex="0" role="group" aria-label="식탁. 왼쪽, 오른쪽 화살표로 돌립니다"><div class="disc" id="disc"></div><canvas id="steam"></canvas>
+<div class="ring" id="ring" tabindex="0" role="group" aria-label="식탁. 누르면 커지고, 왼쪽과 오른쪽 화살표로 돌립니다"><div class="disc" id="disc"></div><canvas id="steam"></canvas>
 <button class="ra" id="rp" type="button" aria-label="이전 요리"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="ra" id="rn" type="button" aria-label="다음 요리"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
 <div class="dish" id="dish" style="--n:7"><div class="cap"><h1 id="name" aria-live="polite">식탁을 차리는 중</h1><span id="kind"></span></div><dl class="figs" id="figs"></dl>
 <div class="do"><a id="open" href="#menu">레시피 보기</a><button id="any" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500L4 9M4 4v5h5M4 13a8 8 0 0 0 14.500 3.500L20 15M20 20v-5h-5"/></svg>아무거나 골라 줘</button></div></div>
@@ -646,11 +646,11 @@ function plate(o){
 function size(){
   W=ring0.clientWidth;H=ring0.clientHeight;if(!W)return;
   const pc=innerWidth>899,l=pc?$('#dish').getBoundingClientRect().right+10:0,w=W-l,h=pc?H-30:H-34,top=pc?30:26;
-  S=pc?Math.min(w*.74,h*.72):Math.min(W*.8,(h-top)*1.02);cx=l+w*.5;fy=h-S*.43-(pc?6:2);
+  S=pc?Math.min(w*.74,h*.72)*(1+.16*zoom):Math.min(W*.8,(h-top)*1.02);cx=l+w*.5;fy=h-S*.43-(pc?6:2);
   rx=Math.max(Math.min(w*(pc?.5:.56),S*.95),S*.6);ry=Math.max(S*.12,(fy-S*.17-top)/2);
   const dw=(rx+S*.42)*2,dh=(ry+S*.25)*2,d=$('#disc');d.style.cssText=`width:${dw}px;height:${dw}px;transform:translate(${cx-dw/2}px,${fy-ry-dh/2+S*.05}px) scale(1,${dh/dw})`;
   $('#rp').style.transform=`translate(${cx-S*.5-76}px,${fy-28}px)`;$('#rn').style.transform=`translate(${cx+S*.5+20}px,${fy-28}px)`;
-  const c=$('#steam'),k=Math.min(2,devicePixelRatio);c.width=S*k;c.height=S*k;c.style.cssText=`width:${S}px;height:${S}px;transform:translate(${cx-S/2}px,${fy-S*.86}px)`;place();
+  const c=$('#steam'),k=Math.min(2,devicePixelRatio);if(zoom==want){c.width=S*k;c.height=S*k}c.style.cssText=`width:${S}px;height:${S}px;transform:translate(${cx-S/2}px,${fy-S*.86}px)`;place();
 }
 function place(){
   if(!L.length||!W)return;const base=Math.round(pos);
@@ -672,6 +672,19 @@ function tell(r){
   const say=$('#dish'),yr=(r.date||'').match(/\d{4}/);say.classList.add('swap');clearTimeout(later);
   later=setTimeout(()=>{$('#name').textContent=r.name;say.style.setProperty('--n',Math.max(6,r.name.length));$('#kind').textContent=r.cat;$('#figs').innerHTML=[['셰프',r.chef],['재료',names(r).length+'가지'],['순서',r.steps.length?r.steps.length+'단계':'없음'],...(yr?[['방송',yr[0]+'년']]:[])].map((x,i)=>`<div><dt>${x[0]}</dt><dd class="n${i}">${E(x[1])}</dd></div>`).join('');$('#open').href='#'+r.id;say.classList.remove('swap')},mode=='spin'?60:130);
 }
+/* 돌림판을 누르면 커지고, 다른 곳을 누르면 돌아온다. 휴대폰은 판의 높이를 늘리고(아래는 그만큼 내려간다) PC는 접시만 키운다 */
+let zoom=0,want=0,H0=0,more=0,zr=0;
+function grow(on){
+  if(!W||want==+on)return;const box=$('.show'),pc=innerWidth>899,a=zoom,t=performance.now();want=+on;
+  if(!a){H0=H;more=pc?0:Math.max(0,Math.min(120,W*.8/1.02+60-H))}
+  ring0.classList.toggle('wide',on);cancelAnimationFrame(zr);
+  const go=now=>{const k=calm?1:Math.min(1,Math.max(0,now-t)/360);zoom=k==1?want:a+(want-a)*(1-(1-k)**3);
+    ring0.style.cssText=zoom&&more?`flex:none;height:${H0+more*zoom}px`:'';box.style.marginBottom=zoom&&more?more*zoom+'px':'';size();if(k<1)zr=requestAnimationFrame(go)};
+  go(t);
+}
+addEventListener('resize',()=>{if(zoom&&innerWidth!=wide){want=0;zoom=0;ring0.style.cssText=$('.show').style.marginBottom='';size()}wide=innerWidth});let wide=innerWidth;
+document.addEventListener('click',e=>{if(want&&!e.target.closest('#ring,#any'))grow(false)});
+addEventListener('keydown',e=>{if(e.key=='Escape')grow(false)});
 let spin={};
 function tick(){
   raf=0;
@@ -691,7 +704,8 @@ addEventListener('pointermove',e=>{if(!grab||e.pointerId!=grab.id)return;const d
   if(grab.mv){pos=grab.p-d/(S*.62);const dt=Math.max(1,e.timeStamp-grab.lt);grab.s=.6*grab.s+.4*(-(e.clientX-grab.lx)/(S*.62)/dt);grab.lx=e.clientX;grab.lt=e.timeStamp;place()}});
 const drop=e=>{if(!grab||e.pointerId!=grab.id)return;const g=grab;grab=null;ring0.classList.remove('drag');
   if(g.mv)return turn(Math.round(pos+Math.max(-3,Math.min(3,g.s*190))));
-  if(e.type=='pointerup'&&g.el){const id=+g.el.dataset.id;if(id==Math.round(pos)){mode='rest';$('#open').click()}else turn(id)}else turn(Math.round(pos))};
+  const small=e.type=='pointerup'&&!want;if(small)grow(true);
+  if(e.type=='pointerup'&&g.el&&!(small&&+g.el.dataset.id==Math.round(pos))){const id=+g.el.dataset.id;if(id==Math.round(pos)){mode='rest';$('#open').click()}else turn(id)}else turn(Math.round(pos))};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 const step=d=>L.length&&turn(Math.round(mode=='ease'?to:pos)+d);
 $('#rp').onclick=()=>step(-1);$('#rn').onclick=()=>step(1);
