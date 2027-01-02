@@ -776,12 +776,14 @@ $('#any').onclick=()=>{
   if(L.length<2)return;const a=Math.round(pos);let hop=12+Math.random()*12|0;if(hop%L.length==0)hop++;
   if(calm)return turn(a+hop);v=0;spin={a:pos,b:a+hop,t:performance.now(),d:2600};run('spin');
 };
+/* 메뉴가 적으면 한 번 밀 때 한 칸만 돈다. 두 칸씩 건너뛰면 짝수 개일 때 절반이 영영 앞에 오지 않는다 */
+const near1=(x,p)=>L.length>10?x:Math.max(Math.round(p)-1,Math.min(Math.round(p)+1,x));
 let grab=null;
 ring0.addEventListener('pointerdown',e=>{if(!L.length||e.target.closest('.ra')||e.button)return;grab={x:e.clientX,p:pos,id:e.pointerId,mv:0,lx:e.clientX,lt:e.timeStamp,s:0,el:e.target.closest('.pl')};mode='drag'});
 addEventListener('pointermove',e=>{if(!grab||e.pointerId!=grab.id)return;const d=e.clientX-grab.x;if(Math.abs(d)>6&&!grab.mv){grab.mv=1;ring0.setPointerCapture(grab.id);ring0.classList.add('drag')}
-  if(grab.mv){pos=grab.p-d/(S*.62);const dt=Math.max(1,e.timeStamp-grab.lt);grab.s=.6*grab.s+.4*(-(e.clientX-grab.lx)/(S*.62)/dt);grab.lx=e.clientX;grab.lt=e.timeStamp;place()}});
+  if(grab.mv){pos=near1(grab.p-d/(S*.62),grab.p);const dt=Math.max(1,e.timeStamp-grab.lt);grab.s=.6*grab.s+.4*(-(e.clientX-grab.lx)/(S*.62)/dt);grab.lx=e.clientX;grab.lt=e.timeStamp;place()}});
 const drop=e=>{if(!grab||e.pointerId!=grab.id)return;const g=grab;grab=null;ring0.classList.remove('drag');
-  if(g.mv)return turn(Math.round(pos+Math.max(-3,Math.min(3,g.s*190))));
+  if(g.mv)return turn(Math.round(near1(pos+Math.max(-3,Math.min(3,g.s*190)),g.p)));
   const small=e.type=='pointerup'&&!want;if(small)grow(true);
   if(e.type=='pointerup'&&g.el&&!(small&&+g.el.dataset.id==Math.round(pos))){const id=+g.el.dataset.id;if(id==Math.round(pos)){mode='rest';$('#open').click()}else turn(id)}else turn(Math.round(pos))};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
