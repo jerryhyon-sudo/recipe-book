@@ -392,6 +392,8 @@ const SEASON=/^(소금|굵은소금|맛소금|꽃소금|천일염|설탕|간장|
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let R=[],by={},DET={},REF={},PH={p:{},use:{}},fav=load('rb-fav',[]),done=load('rb-done',{}),chef='',last='menu',short=false,day=0,from=0,at=0;
+/* 예전에 '비슷한 메뉴'의 하트를 눌러 섞여 들어간 빈 체크를 지운다 */
+for(const k in done)if(!(done[k]=done[k].filter(Boolean)).length)delete done[k];
 const pos={};
 const norm=s=>s.toLowerCase().replace(/계란/g,'달걀').replace(/\s/g,'');
 const names=r=>r.groups.flatMap(g=>g[1].map(i=>i[0].replace(/\(.*/,'').trim()));
@@ -629,7 +631,7 @@ $$('.who').forEach(x=>x.addEventListener('click',e=>{const b=e.target.closest('b
 $('#today').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mv){from+=+b.dataset.mv;day=from}else day=+b.dataset.day;today();if(b.dataset.day)$(`[data-day="${day}"]`).focus({preventScroll:true})});
 $('#one').addEventListener('click',e=>{const id=location.hash.slice(1),r=by[id],b=e.target.closest('button');if(!b||!r)return;
   if(b.id=='fav'){fav=fav.includes(id)?fav.filter(i=>i!=id):[...fav,id];save('rb-fav',fav);b.setAttribute('aria-pressed',fav.includes(id));return}
-  const k=b.dataset.k,a=done[id]||[];put(id,a.includes(k)?a.filter(i=>i!=k):[...a,k]);mark(r)});
+  const k=b.dataset.k,a=done[id]||[];if(!k)return;put(id,a.includes(k)?a.filter(i=>i!=k):[...a,k]);mark(r)});
 $('#go').addEventListener('click',()=>{const r=by[location.hash.slice(1)];if(!r)return;const n=nextOf(r);
   if(n<0){put(r.id,[]);mark(r);scrollTo(0,0);return}
   at=n;came=true;location.hash=r.id+'-cook'});
