@@ -1,5 +1,5 @@
 /* 인터넷이 되면 새 내용을, 안 되면 저장해 둔 내용을 보여 준다 */
-const V='rb-f627f2a82c',CORE=["./", "manifest.webmanifest", "icon-180.png", "icon-192.png", "Pretendard-ExtraBold.woff2", "Pretendard-Regular.woff2", "Pretendard-SemiBold.woff2", "details.json", "pending.json", "photos.json", "recipes.json", "ref.json"];
+const V='rb-d0f6179c28',CORE=["./", "manifest.webmanifest", "icon-180.png", "icon-192.png", "Pretendard-ExtraBold.woff2", "Pretendard-Regular.woff2", "Pretendard-SemiBold.woff2", "details.json", "pending.json", "photos.json", "recipes.json", "ref.json"];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('rb-')&&x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
