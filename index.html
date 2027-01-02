@@ -329,6 +329,15 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .top{padding-top:var(--tb)}
 body:has(#cookbar[hidden]){padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 }
+/* 좋아요와 별로예요 */
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.vote button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:6px 10px;border-radius:25px;background:var(--soft);font-size:16px;white-space:nowrap}
+.vote b{font-weight:600;font-variant-numeric:tabular-nums}.vote b:empty{display:none}
+.vote button+button .ic{transform:rotate(180deg)}
+.vote [aria-pressed=true]{color:var(--btn);box-shadow:inset 0 0 0 1.500px var(--btn);font-weight:600}.vote button+button[aria-pressed=true]{color:var(--pink);box-shadow:inset 0 0 0 1.500px var(--pink)}
+.vote [aria-pressed=true] .ic{fill:currentColor}
+.voted{font-size:14px;color:var(--sub);margin-top:8px}.voted:empty{display:none}
+@media(min-width:820px){.vote{max-width:420px}}
 </style></head><body>
 <main id="home">
 <header class="bar0"><div class="chips who" role="group" aria-label="셰프"></div></header>
@@ -559,14 +568,37 @@ function one(r){
   const dk=dishKey(r),dp=PH.dish?.[dk];
   const SZ=sizes(r);const goods=(t,g,a)=>{const L=g.map(([n,q],b)=>[n,q,'i'+a+'-'+b,ING(n),sz(SZ[a][b])]),P=L.filter(x=>x[3]),pics=P.length>1,rest=pics?L.filter(x=>!x[3]):L;return(t=='재료'?'':`<h3>${E(t)}</h3>`)+(pics?`<ul class="goods">${P.map(([n,q,k,u,z])=>li(k,`${ingImg(u)}<span>${E(n)}</span>${qty(r,n,q)}${z}`)).join('')}</ul>`:'')+(rest.length?`<ul class="list">${rest.map(([n,q,k,,z])=>li(k,`<span>${E(n)}${z}</span>${qty(r,n,q)}`)).join('')}</ul>`:'')};
   $('#one').innerHTML=`<div class="scene">${pic(dk,0,'plate')}<a class="sq" href="#${last}" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg></a><button type="button" class="sq" id="fav" aria-pressed="${f}" aria-label="찜"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
-<header class="id"><h1>${E(r.name)}<small>${E(r.cat)}</small></h1>${r.aka?`<p>${E(r.aka)}</p>`:''}</header><div class="lead1">${r.intro?`<p class="intro">${E(r.intro)}</p>`:''}${figs([['셰프',r.chef],['재료',names(r).length+'가지'],['순서',r.steps.length+'단계'],['분량',r.serves&&r.serves.length<9?r.serves:''],['방송',yr?yr[0]+'년':'']])}</div>${tv(r.video)}
+<header class="id"><h1>${E(r.name)}<small>${E(r.cat)}</small></h1>${r.aka?`<p>${E(r.aka)}</p>`:''}</header><div class="lead1">${r.intro?`<p class="intro">${E(r.intro)}</p>`:''}${figs([['셰프',r.chef],['재료',names(r).length+'가지'],['순서',r.steps.length+'단계'],['분량',r.serves&&r.serves.length<9?r.serves:''],['방송',yr?yr[0]+'년':'']])}${likeBox(r)}</div>${tv(r.video)}
 <div class="cook"><section class="ing"><div class="h"><h2>재료</h2><span>${E(r.serves||'')}</span></div>${r.groups.map(([t,g],a)=>goods(t,g,a)).join('')}${/\d[Tt]/.test(amt)?'<p class="unit">T는 밥숟가락, t는 작은술</p>':''}${REF._size?.[r.id]?'<p class="unit">재료 아래 작은 글씨는 크기와 써는 법입니다.</p>':''}${r.fill?`<p class="unit">분량과 순서 일부는 <a href="${url(r.fill.url)}" target="_blank" rel="noopener">${E(r.fill.by)}</a>의 같은 요리를 따랐습니다.</p>`:''}</section>
 <section class="steps"><div class="h"><h2>만드는 법</h2><span id="left"></span></div>${det.some(Boolean)?'<p class="lead">번호 옆은 조리 순서, 그 아래는 초보자를 위한 요령입니다.</p>':''}<ol>${r.steps.map((s,i)=>li('s'+i,`<em>${String(i+1).padStart(2,'0')}</em><span>${hot(s)}</span>`,extra(i),` id="st${i}"`)).join('')}</ol>
 ${r.tips?`<div class="tips">${r.tips.map(t=>`<p>${E(t)}</p>`).join('')}</div>`:''}<div class="see">${(r.see||[]).map(i=>by[i]?`<a href="#${E(i)}">${E(by[i].name)} 레시피 보기${CH}</a>`:'').join('')}</div></section></div>
 <section class="card about">${head('정보')}${r.video?.sum?`<p>${E(r.video.sum)}</p>`:''}<div class="group">${src(r).map(([t,u])=>`<a href="${url(u)}" target="_blank" rel="noopener">${E(t)}${CH}</a>`).join('')}</div>${dp?`<p class="by">${dp.own?'음식 사진은 우리집에서 직접 만들어 찍은 것. 밝기와 색을 보정함':dp.ai?'음식 사진은 방송 화면이 아니라 AI로 만든 이미지':`음식 사진은 참고용. <a href="${url(dp.url)}" target="_blank" rel="noopener">${E(dp.by)}</a>, ${dp.lurl?`<a href="${url(dp.lurl)}" target="_blank" rel="noopener">${E(dp.lic)}</a>`:E(dp.lic)}. 크기와 색을 보정함`}</p>`:''}</section>
 ${near.length?head('비슷한 메뉴','#cat-'+I(r.cat))+strip(near):''}`;
-  mark(r);
+  mark(r);likeShow(r.id);
 }
+/* 모두의 좋아요와 별로예요: 수는 worker(recipe-book-like)에 모이고, 내가 누른 것은 이 기기에도 적어 둔다 */
+const LIKE_URL='https://recipe-book-like.jerryhyon.workers.dev/';
+let votes=load('rb-votes',{}),tally={},voting=false;
+const likeApi=async body=>{const x=await fetch(LIKE_URL,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});if(!x.ok)throw x.status;return x.json()};
+const likeMe=()=>{let w=load('rb-me','');if(!w){w=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');save('rb-me',w)}return w};
+const THUMB='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.700 0 2.800 1.200 2.500 3L13 9h5.500a2 2 0 0 1 2 2.400l-1.400 7A2 2 0 0 1 17.100 20H7"/></svg>';
+const likeBox=r=>!LIKE_URL||!LIVE?'':`<div class="vote" role="group" aria-label="이 메뉴 평가">${[[1,'좋아요'],[-1,'별로예요']].map(([v,t])=>`<button type="button" data-vote="${v}">${THUMB}<span>${t}</span><b></b></button>`).join('')}</div><p class="voted" id="voted" role="status"></p>`;
+function likeShow(id,say=''){
+  if(!$('#voted')||$('#one').dataset.id!=id)return;const n=tally[id]||[0,0];
+  $$('#one [data-vote]').forEach((b,i)=>{b.setAttribute('aria-pressed',votes[id]==b.dataset.vote);b.querySelector('b').textContent=n[i]?n[i].toLocaleString('ko-KR'):''});
+  $('#voted').textContent=say;
+}
+async function likeTap(id,v){
+  if(voting)return;voting=true;
+  const was=votes[id]||0,now=was==v?0:v,old=tally[id]||[0,0],n=[...old];
+  if(was)n[was>0?0:1]=Math.max(0,n[was>0?0:1]-1);if(now)n[now>0?0:1]++;
+  const keep=(x,t)=>{if(x)votes[id]=x;else delete votes[id];tally[id]=t};
+  keep(now,n);likeShow(id);
+  try{tally[id]=(await likeApi({id,who:likeMe(),v:now})).n;save('rb-votes',votes);likeShow(id)}
+  catch{keep(was,old);likeShow(id,'저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}
+  voting=false;
+}
+const likeLoad=()=>LIKE_URL&&LIVE&&likeApi().then(t=>{if(voting)return;tally=t;likeShow($('#one').dataset.id)}).catch(()=>{});
 /* 체크 상태를 화면에 반영 */
 const nextOf=r=>r.steps.findIndex((_,i)=>!(done[r.id]||[]).includes('s'+i));
 function mark(r){
@@ -631,6 +663,7 @@ $$('.who').forEach(x=>x.addEventListener('click',e=>{const b=e.target.closest('b
 $('#today').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mv){from+=+b.dataset.mv;day=from}else day=+b.dataset.day;today();if(b.dataset.day)$(`[data-day="${day}"]`).focus({preventScroll:true})});
 $('#one').addEventListener('click',e=>{const id=location.hash.slice(1),r=by[id],b=e.target.closest('button');if(!b||!r)return;
   if(b.id=='fav'){fav=fav.includes(id)?fav.filter(i=>i!=id):[...fav,id];save('rb-fav',fav);b.setAttribute('aria-pressed',fav.includes(id));return}
+  if(b.dataset.vote){likeTap(id,+b.dataset.vote);return}
   const k=b.dataset.k,a=done[id]||[];if(!k)return;put(id,a.includes(k)?a.filter(i=>i!=k):[...a,k]);mark(r)});
 $('#go').addEventListener('click',()=>{const r=by[location.hash.slice(1)];if(!r)return;const n=nextOf(r);
   if(n<0){put(r.id,[]);mark(r);scrollTo(0,0);return}
@@ -818,6 +851,7 @@ Promise.all([get('recipes.json'),opt('details.json'),opt('photos.json'),opt('ref
   R=a;DET=c||{};PH=d||PH;REF=f||{};for(const r of R){by[r.id]=r;r.main=main(r);r.names=names(r).map(norm);r.key=norm([r.name,r.aka,r.chef,r.chef=='어남선생'?'류수영':'',r.cat,...r.groups.flatMap(g=>g[1].map(i=>i[0]))].join(' '))}
   $('#nall').textContent=R.length+'종';
   route();
+  likeLoad();
   if(AI_URL&&LIVE){AI=relay;$('#q').placeholder='메뉴, 재료, AI에게 질문'}
 }).catch(()=>{$('#name').textContent='열지 못했습니다';$('#lt').textContent='앱을 닫았다가 다시 열어 주세요'});
 }
