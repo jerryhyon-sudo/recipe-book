@@ -317,6 +317,18 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .dk #tabs [aria-current=page] .ic{fill:none}.dk #tabs [aria-current=page] .ic *{stroke:currentColor}
 .dk #inst li svg{border-radius:16px}
 .dk .setup li::before{background:#3a4462}.tv iframe{color-scheme:light}
+/* 휴대폰: 메뉴를 맨 위에 고정하고 셰프 줄은 그 아래에 붙인다 */
+@media(max-width:899px){
+:root{--tb:calc(54px + env(safe-area-inset-top,0px))}
+#tabs{inset:0 0 auto;max-width:none;margin:0;z-index:160;gap:2px;border:0;border-bottom:1px solid #d9dce2;border-radius:0;box-shadow:none;padding:calc(6px + env(safe-area-inset-top,0px)) max(8px,calc(50% - 280px)) 6px;background:#fafbfcf2}
+#tabs a{flex:1 1 auto;flex-direction:row;gap:5px;height:42px;border-radius:21px;padding:0 4px;font-size:15px;white-space:nowrap}#tabs a .ic{width:20px;height:20px;flex:none}
+.dk #tabs{background:#151517;border-color:#2c2d30;box-shadow:none}
+#home{padding-top:var(--tb)}#home .bar0{top:var(--tb);padding-top:0}
+.show{height:calc(100svh - 119px - var(--sat) - env(safe-area-inset-bottom,0px))}
+.list{scroll-margin-top:calc(var(--tb) + 50px)}
+.top{padding-top:var(--tb)}
+body:has(#cookbar[hidden]){padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+}
 </style></head><body>
 <main id="home">
 <header class="bar0"><div class="chips who" role="group" aria-label="셰프"></div></header>
