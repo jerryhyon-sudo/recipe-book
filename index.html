@@ -443,10 +443,36 @@ function chips(){
   $('#filter').classList.toggle('has',short);
 }
 const date=n=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate()+n)};
-/* 추천: 빠진 내용이 없는 메뉴에서 날짜로 9개 */
+/* 계절 음식: [추천하는 첫 달, 마지막 달, 메뉴 이름]. 위에서부터 먼저 맞는 것을 쓰고, 여기 없는 메뉴는 일 년 내내 추천한다. 추천에만 쓰고 목록과 검색에서는 빼지 않는다 */
+const OFFTIME=[
+  [1,4,/봄동/],
+  [2,5,/냉이|봄나물|주꾸미 샤부|유채/],
+  [5,9,/냉면|냉국|냉라면|냉채|물회|콩국수|막국수|비빔국수|비빔면|비빔수제비|김치말이국수|동치미|골뱅이 참간초면|간장게장 파스타|넘사복|열무|오이지|오이소박이|오이김치|[쌈삼]계탕/],
+  [9,11,/전어|고들빼기/],
+  [11,3,/떡국|만둣국|김장|굴밥|굴짬뽕|동태|대구탕|대구 맑은|과메기|시래기|홍합|섭국|총각김치|갓물김치|무밥|^무전|배추전|어묵전골|어묵우동|어묵국수|두부전골|버섯전골|계란전골|알탕|청국장|태평초|유자|꼬막|호박고지|건가지|건취/]];
+/* 제철 재료: [이름, 첫 달, 마지막 달, 메뉴 이름, 재료 이름]. 메뉴 이름에 있거나 첫 번째 주재료면 제철 메뉴로 본다. 근거는 season-data.md */
+const PRIME=[
+  ['굴',11,2,/굴밥|굴짬뽕/,/^(생)?굴$/],['대구',11,2,/대구/,/^대구$/],['명태',12,2,/동태/,/^(명태|동태)/],['꼬막',12,2,/꼬막/,/꼬막$/],['홍합',12,2,/홍합|섭국/,/^(홍합|섭)$/],
+  ['과메기',12,1,/과메기/,/과메기/],['아귀',12,2,/아귀/,/^아귀/],['도미',11,2,/도미/,/도미$/],['톳',12,2,/톳/,/^톳/],['오징어',12,2,/오징어(?!채|실채)/],
+  ['시금치',11,3,/시금치/,/^시금치$/],['무',10,1,/무생채|깍두기|섞박지|뭇국|무나물|무밥|^무전|무조림|무찌개/],['배추',10,1,/(?<!양)배추/,/^(알배기 ?|알|절임 ?)?배추$/],['우엉',10,2,/우엉/,/^우엉/],['연근',10,1,/연근/,/^연근/],['더덕',10,3,/(?<!미)더덕/,/^더덕$/],['브로콜리',11,1,/브로콜리/,/브로콜리$/],['유자',11,1,/유자/,/^유자/],['시래기',11,2,/시래기/,/시래기$/],
+  ['봄동',2,4,/봄동/,/^봄동/],['냉이',2,4,/냉이/,/^냉이/],['달래',2,4,/달래/,/^달래/],['미나리',3,5,/미나리/,/^미나리/],['죽순',4,5,/죽순/,/죽순/],['주꾸미',3,5,/주꾸미/,/^주꾸미/],['바지락',3,5,/바지락|봉골레/,/^바지락/],['조기',3,5,/조기|굴비/,/^(조기|굴비)/],
+  ['마늘종',5,6,/마늘(종|쫑)/,/마늘(종|쫑)/],['토마토',5,8,/토마토|토달/,/^(방울|완숙 ?)?토마토$/],['감자',6,8,/감자(?!탕)/,/^감자$/],['가지',6,9,/가지(?!나물)/,/^가지$/],['오이',6,8,/오이/],['애호박',6,8,/애?호박(?!고지|꽃게)/,/^애호박$/],['옥수수',7,8,/옥수수|콘/,/옥수수/],['깻잎',6,8,/깻잎/,/^깻잎/],['부추',5,8,/부추/,/^부추$/],['양배추',6,8,/양배추/,/^양배추$/],['근대',6,8,/근대/,/^근대$/],['머위',6,8,/머위/,/^머위/],['열무',6,8,/열무/,/^열무/],['꽈리고추',7,8,/꽈리/,/꽈리/],
+  ['전복',6,8,/전복/,/전복/],['장어',7,8,/장어/,/장어$/],['민어',7,8,/민어/,/^민어/],['병어',6,8,/병어/,/^병어/],['재첩',5,6,/재첩/,/^재첩/],
+  ['전어',9,10,/전어/,/^전어/],['꽃게',9,11,/꽃게/,/^꽃게/],['새우',9,11,/새우(?!젓)/,/^(생|칵테일|냉동|손질 ?)?새우(살)?$/],['낙지',9,11,/낙지/,/^(세발)?낙지/],['고등어',9,11,/고등어/,/고등어/],['갈치',9,11,/갈치/,/^갈치/],['문어',8,9,/문어/,/문어$/],['고구마',9,11,/고구마/,/^고구마$/],['단호박',9,11,/단호박/,/^단호박/],['표고버섯',9,11,/표고/,/^(생)?표고/],['새송이버섯',9,11,/새송이/,/새송이/]];
+const between=(a,b,d)=>{const m=d.getMonth()+1;return a>b?m>=a||m<=b:m>=a&&m<=b};
+const inTime=(r,d)=>{const s=OFFTIME.find(x=>x[2].test(r.name));return!s||between(s[0],s[1],d)};
+const prime=(r,d)=>PRIME.find(x=>between(x[1],x[2],d)&&(x[3].test(r.name)||x[4]?.test(r.main[0])))?.[0]||'';
+/* 제철이 지난 재료를 이름에 내건 메뉴는 맨 뒤로 미룬다 */
+const stale=(r,d)=>!prime(r,d)&&PRIME.some(x=>x[3].test(r.name));
+/* 제철 메뉴와 나머지를 번갈아 놓는다 */
+const mixIn=(A,B)=>{const o=[];for(let i=0;i<A.length||i<B.length;i++)o.push(...A.slice(i,i+1),...B.slice(i,i+1));return o};
+/* 추천: 그날 계절에 맞는 메뉴에서 날짜로 9개. 제철 메뉴 셋을 먼저, 그다음은 가리지 않고 고른다 */
 function picks(ok,n=0){
   const t=date(n);let s=t.getFullYear()*400+t.getMonth()*31+t.getDate();
-  const out=[],used={},pool=R.filter(r=>ok(r)&&r.cat!='소스와 양념').map(r=>{s=(s*1103515245+12345)%2147483648;return[s,r]}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const out=[],used={},pool=R.filter(r=>ok(r)&&inTime(r,t)&&r.cat!='소스와 양념').map(r=>{s=(s*1103515245+12345)%2147483648;return[s,r]}).sort((a,b)=>stale(a[1],t)-stale(b[1],t)||a[0]-b[0]).map(x=>x[1]);
+  /* 제철 메뉴는 달마다 섞은 순서를 하루 세 칸씩 넘겨, 며칠 사이에 같은 메뉴가 되풀이되지 않게 한다 */
+  let k=t.getFullYear()*12+t.getMonth();const top=new Set(),T=R.filter(r=>pool.includes(r)&&prime(r,t)).map(r=>{k=(k*1103515245+12345)%2147483648;return[k,r]}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),at=t.getDate()*3%(T.length||1);
+  for(const r of[...T.slice(at),...T.slice(0,at)]){const p=prime(r,t);if(out.length<3&&!top.has(p)&&!used[r.cat]){top.add(p);out.push(r);used[r.cat]=1}}
   for(const most of[1,99])for(const r of pool)if(out.length<9&&!out.includes(r)&&(used[r.cat]||0)<most){out.push(r);used[r.cat]=(used[r.cat]||0)+1}
   return out;
 }
@@ -546,7 +572,7 @@ function today(){
   const d=date(day),f=(x,o)=>x.toLocaleDateString('ko-KR',o);
   $('#month').textContent=f(date(from),{year:'numeric',month:'long'});
   $('#days').innerHTML=[0,1,2,3,4].map(i=>{const n=from+i,x=date(n);return`<button type="button" data-day="${n}" aria-pressed="${n==day}">${n?f(x,{weekday:'short'}):'오늘'}<b>${x.getDate()}</b></button>`}).join('');
-  const p=picks(()=>true,day),q=R.filter(r=>/^(5|10|15)분/.test(r.name));
+  const p=picks(()=>true,day),q=R.filter(r=>/^(5|10|15)분/.test(r.name)&&inTime(r,d));
   $('#plan').innerHTML=(p[0]?hero(p[0],day?f(d,{month:'long',day:'numeric'})+'의 메뉴':'오늘의 메뉴'):'')+box(head('함께 추천하는 메뉴'),rows(p.slice(1,5)))+box(head('이름부터 15분 이내'),`<div class="slots">${q.map(r=>`<a href="#${E(r.id)}">${E(r.name)}</a>`).join('')}</div>`);
 }
 function chefs(){
@@ -775,11 +801,11 @@ ring=()=>{
   const d=new Date(),now=[chef,kindOn,short,d.toDateString()].join();if(now==sig)return;sig=now;
   const PL=PH.plate||{},ok=r=>PL[r.id]&&(PL[r.id].length<3||dishKey(r)=='ai-'+r.id);
   const pick=f=>R.filter(r=>ok(r)&&f(r)&&(!kindOn||r.cat==kindOn)&&(chef||PL[r.id].length>2&&(kindOn||r.cat!='소스와 양념')));
-  let A=pick(pass);if(!A.length)A=pick(r=>!chef||r.chef==chef);if(!A.length)return;
+  let A=pick(r=>pass(r)&&inTime(r,d));if(!A.length)A=pick(pass);if(!A.length)A=pick(r=>!chef||r.chef==chef);if(!A.length)return;
   /* 날짜마다 순서가 바뀌고, 같은 종류가 이어지지 않게 섞는다 */
   let s=d.getFullYear()*400+d.getMonth()*31+d.getDate();const B={};
   A.map(r=>{s=(s*1103515245+12345)%2147483648;return[s,r]}).sort((a,b)=>a[0]-b[0]).forEach(([,r])=>(B[r.cat]??=[]).push(r));
-  const G=Object.values(B).sort((a,b)=>HOTS.includes(b[0].cat)-HOTS.includes(a[0].cat));L=[];while(G.some(x=>x.length))G.forEach(x=>x.length&&L.push(x.shift()));
+  const G=Object.values(B).sort((a,b)=>HOTS.includes(b[0].cat)-HOTS.includes(a[0].cat));const deal=f=>{const o=[],Q=G.map(x=>x.filter(f));while(Q.some(x=>x.length))Q.forEach(x=>x.length&&o.push(x.shift()));return o};L=mixIn(deal(r=>prime(r,d)),deal(r=>!prime(r,d)&&!stale(r,d))).concat(deal(r=>stale(r,d)));
   front=null;slots.forEach(o=>{o.r=null});size();
   if(calm){pos=to=0;mode='rest';place()}else{v=0;to=0;spin={a:-3,b:0,t:performance.now(),d:1300};pos=-3;run('spin')}
 }}
