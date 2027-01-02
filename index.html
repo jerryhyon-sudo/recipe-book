@@ -604,7 +604,7 @@ ${near.length?head('비슷한 메뉴','#cat-'+I(r.cat))+strip(near):''}`;
 }
 /* 모두의 좋아요와 별로예요: 수는 worker(recipe-book-like)에 모이고, 내가 누른 것은 이 기기에도 적어 둔다 */
 const LIKE_URL='https://recipe-book-like.jerryhyon.workers.dev/';
-let votes=load('rb-votes',{}),tally={},voting=false;
+let votes=load('rb-votes',{}),tally={},voting=false,voteNo=0;
 const likeApi=async body=>{const x=await fetch(LIKE_URL,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});if(!x.ok)throw x.status;return x.json()};
 const likeMe=()=>{let w=load('rb-me','');if(!w){w=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');save('rb-me',w)}return w};
 const THUMB='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.700 0 2.800 1.200 2.500 3L13 9h5.500a2 2 0 0 1 2 2.400l-1.400 7A2 2 0 0 1 17.100 20H7"/></svg>';
@@ -615,7 +615,7 @@ function likeShow(id,say=''){
   $('#voted').textContent=say;
 }
 async function likeTap(id,v){
-  if(voting)return;voting=true;
+  if(voting)return;voting=true;voteNo++;likeLeft=12;
   const was=votes[id]||0,now=was==v?0:v,old=tally[id]||[0,0],n=[...old];
   if(was)n[was>0?0:1]=Math.max(0,n[was>0?0:1]-1);if(now)n[now>0?0:1]++;
   const keep=(x,t)=>{if(x)votes[id]=x;else delete votes[id];tally[id]=t};
@@ -624,7 +624,12 @@ async function likeTap(id,v){
   catch{keep(was,old);likeShow(id,'저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}
   voting=false;
 }
-const likeLoad=()=>LIKE_URL&&LIVE&&likeApi().then(t=>{if(voting)return;tally=t;likeShow($('#one').dataset.id)}).catch(()=>{});
+let likeBusy=false,likeLeft=0;
+const likeLoad=async()=>{if(!LIKE_URL||!LIVE||likeBusy)return;likeBusy=true;const n=voteNo;try{const t=await likeApi();if(n==voteNo&&!voting){tally=t;likeShow($('#one').dataset.id)}}catch{}likeBusy=false};
+/* 다른 사람이 누른 수: 레시피를 열 때와 앱으로 돌아올 때 새로 받고, 보고 있는 3분 동안은 15초마다 받는다 */
+const likeWatch=()=>{if(document.hidden||!$('#voted'))return;likeLeft=12;likeLoad()};
+for(const[t,e]of[[window,'hashchange'],[window,'pageshow'],[document,'visibilitychange']])t.addEventListener(e,()=>setTimeout(likeWatch));
+setInterval(()=>{if(likeLeft>0&&!document.hidden&&$('#voted')&&!cooking()){likeLeft--;likeLoad()}},15000);
 /* 체크 상태를 화면에 반영 */
 const nextOf=r=>r.steps.findIndex((_,i)=>!(done[r.id]||[]).includes('s'+i));
 function mark(r){
